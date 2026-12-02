@@ -8,19 +8,27 @@ import { getAI, getGenerativeModel, GoogleAIBackend, Schema, ThinkingLevel } fro
 import { app } from '../firebase.js';
 import { todayISO } from './dates.js';
 
-const MODEL = import.meta.env.VITE_AI_MODEL || 'gemini-3.6-flash';
+// The free Gemini tier gives each model its own small daily quota (about 20 requests for Flash).
+// When one model's quota runs out, the search moves on to the next one in this list.
+const MODELS = [
+  { name: import.meta.env.VITE_AI_MODEL || 'gemini-3.6-flash', thinking: true },
+  { name: 'gemini-3.5-flash-lite', thinking: false },
+  { name: 'gemini-3.5-flash', thinking: true },
+  { name: 'gemini-3-flash-preview', thinking: true },
+];
 const MAX_RESULTS = 30;
 
-let model = null;
-function getModel() {
-  if (!model) {
+const models = new Map();
+const exhausted = new Set();
+function getModel({ name, thinking }) {
+  if (!models.has(name)) {
     const ai = getAI(app, { backend: new GoogleAIBackend() });
-    model = getGenerativeModel(ai, {
-      model: MODEL,
+    models.set(name, getGenerativeModel(ai, {
+      model: name,
       generationConfig: {
         temperature: 0.1,
         // Low thinking keeps answers to a few seconds. Matching items to a question doesn't need deep reasoning.
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        ...(thinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
         responseMimeType: 'application/json',
         responseSchema: Schema.object({
           properties: {
@@ -31,9 +39,34 @@ function getModel() {
           },
         }),
       },
-    });
+    }));
   }
-  return model;
+  return models.get(name);
+}
+
+const isQuotaError = (message) => /429|quota|RESOURCE_EXHAUSTED/i.test(message);
+// A model that doesn't exist (404) or rejects the settings (400) is skipped the same way.
+const isModelError = (message) => /\b404\b|\b400\b|not found|not supported/i.test(message);
+
+async function generate(prompt) {
+  let lastError;
+  for (const choice of MODELS) {
+    if (exhausted.has(choice.name)) continue;
+    try {
+      const result = await getModel(choice).generateContent(prompt);
+      return result.response.text();
+    } catch (error) {
+      lastError = error;
+      const message = String(error?.message || error);
+      if (isQuotaError(message) || isModelError(message)) {
+        console.warn(`AI search: ${choice.name} unavailable, trying the next model.`, message);
+        exhausted.add(choice.name);
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError || new Error('quota');
 }
 
 const clip = (text = '', n) => (text.length > n ? `${text.slice(0, n)}…` : text).replace(/\s+/g, ' ');
@@ -81,6 +114,7 @@ Return only keys that appear in the DATA, best match first, at most ${MAX_RESULT
 Put a key in "issues", "tasks" or "members" by its prefix (I, T, M). Leave a list empty when nothing fits.
 "summary" is one or two friendly sentences answering the search directly (counts, who, when).
 In the summary, never mention keys like T12 or I3; use titles and people's names. Refer to people by name, not he/she.
+Any number in the summary must equal the number of keys you return in that list.
 Never invent items.`;
 
 export async function aiSearch(question, data) {
@@ -88,19 +122,20 @@ export async function aiSearch(question, data) {
   const prompt = `${INSTRUCTIONS}\n\nDATA:\n${text}\n\nSEARCH: ${question.trim()}`;
   let raw;
   try {
-    const result = await getModel().generateContent(prompt);
-    raw = result.response.text();
+    raw = await generate(prompt);
   } catch (error) {
     console.error(error);
     const message = String(error?.message || error);
+    // Checked in this order on purpose: every error message contains the API's address, so the
+    // specific causes come before the general "not switched on" one.
+    if (isQuotaError(message)) {
+      throw new Error('AI search has used up today\'s free requests. It resets within 24 hours.');
+    }
     if (/App Check/i.test(message)) {
       throw new Error('AI search is blocked by App Check. In the Firebase console, open App Check > APIs and set Firebase AI Logic to Unenforced, or add a reCAPTCHA key in src/firebase.config.js.');
     }
-    if (/api-not-enabled|firebasevertexai|firebaseml|AI Logic|PERMISSION_DENIED|403/i.test(message)) {
+    if (/api-not-enabled|PERMISSION_DENIED|\b403\b/i.test(message)) {
       throw new Error('AI search isn\'t switched on yet. In the Firebase console, open AI Logic and click Get started.');
-    }
-    if (/429|quota|RESOURCE_EXHAUSTED/i.test(message)) {
-      throw new Error('AI search is busy right now. Wait a minute and try again.');
     }
     throw new Error('AI search failed. Check your connection and try again.');
   }
