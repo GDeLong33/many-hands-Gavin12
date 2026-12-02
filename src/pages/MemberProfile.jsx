@@ -3,7 +3,7 @@ import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
 import { TopBar } from '../components/Layout.jsx';
-import { IssueCard, MyTaskCard } from '../components/cards.jsx';
+import { MyTaskCard , ScheduleList } from '../components/cards.jsx';
 import { Avatar, ErrorNote, Icons, LockNote, firstName } from '../components/ui.jsx';
 import { bySoonestDue } from '../lib/dates.js';
 import { displayPhone, phoneDigits, phoneHref } from '../lib/phone.js';
@@ -89,7 +89,7 @@ export default function MemberProfile() {
         <div className="band-inner stack-md">
           <h2 id="h-their-issues" className="headline-sm">{first}'s events.</h2>
           {theirIssues.length ? (
-            <div className="grid grid-issues">{theirIssues.map((i) => <IssueCard key={i.id} issue={i} />)}</div>
+            <ScheduleList issues={theirIssues} />
           ) : <p className="empty">No events yet.</p>}
         </div>
       </section>

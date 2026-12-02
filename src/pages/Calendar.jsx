@@ -4,6 +4,7 @@ import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
 import { isISODate, isMonthKey, isOverdue, monthDays, parseLocal, shiftMonth, todayISO } from '../lib/dates.js';
 import { TopBar } from '../components/Layout.jsx';
+import SubTabs, { SCHEDULE_TABS } from '../components/SubTabs.jsx';
 import { taskPath } from '../components/cards.jsx';
 import { Icons, StatusBadge } from '../components/ui.jsx';
 
@@ -112,12 +113,13 @@ export default function CalendarPage() {
 
   return (
     <>
-      <TopBar>Calendar</TopBar>
+      <TopBar>Schedule</TopBar>
       <section className="hero enter">
         <p className="eyebrow">{COMMUNITY_NAME}</p>
         <h1 className="display">Calendar.</h1>
         <p className="lede">Every game, practice and job with a date. Select a day to see what's on.</p>
       </section>
+      <SubTabs label="Schedule view" tabs={SCHEDULE_TABS} />
 
       <section className="band band-alt" aria-label="Calendar">
         <div className="band-inner">

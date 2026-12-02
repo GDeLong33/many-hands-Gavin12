@@ -164,7 +164,7 @@ function buildSeason() {
   for (let i = 0; i < EVENT_COUNT - SPECIALS.length - 22; i++) {
     const f = focus[i % focus.length];
     events.push({
-      title: `${i % 2 === 0 ? 'Tuesday' : 'Thursday'} practice: ${f}`,
+      title: `Practice: ${f}`,
       description: `Practice at ${HOME}, 5:00 to 6:30. Focus: ${f}. Bring water and shin guards.`,
       kind: 'practice', place: HOME, day: -33 + i * 3.5,
     });

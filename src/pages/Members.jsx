@@ -7,15 +7,15 @@ import { useData } from '../lib/data.jsx';
 import { filterMembers } from '../lib/filter.js';
 import { TopBar } from '../components/Layout.jsx';
 import { Avatar } from '../components/ui.jsx';
-import { displayPhone } from '../lib/phone.js';
 
 export default function Members() {
   const { user } = useAuth();
-  const { members } = useData();
+  const { members, activeTaskCount, tasks } = useData();
+  const doneCount = (id) => tasks.filter((t) => t.assigneeId === id && t.status === 'done').length;
   const [search, setSearch] = useState('');
   const searchRef = useRef(null);
   const query = search.trim();
-  const shown = filterMembers(members, search);
+  const shown = filterMembers(members, search).sort((a, b) => (a.id === user.uid ? -1 : b.id === user.uid ? 1 : 0));
 
   // Clearing puts focus back in the box, ready for the next search.
   const clearSearch = () => {
@@ -25,11 +25,11 @@ export default function Members() {
 
   return (
     <>
-      <TopBar>Members</TopBar>
+      <TopBar>Team</TopBar>
       <section className="hero enter">
         <p className="eyebrow">{COMMUNITY_NAME}</p>
-        <h1 className="display">Members.</h1>
-        <p className="lede">{members.length} {members.length === 1 ? 'person' : 'people'} pitching in. Select anyone to see their profile.</p>
+        <h1 className="display">Roster.</h1>
+        <p className="lede">{members.length} {members.length === 1 ? 'family' : 'families'} on the team. Tap anyone to see what they're covering.</p>
       </section>
       <section className="band band-alt band-fill" aria-label="All members">
         <div className="band-inner">
@@ -57,26 +57,25 @@ export default function Members() {
             </div>
           )}
           {shown.length ? (
-            <ul className="grid grid-members">
-              {shown.map((m) => {
+            <ol className="roster">
+              {shown.map((m, i) => {
                 const isMe = m.id === user.uid;
+                const active = activeTaskCount(m.id);
                 return (
                   <li key={m.id}>
-                    <Link to={isMe ? '/me' : `/members/${m.id}`} className="card member-card">
-                      <div className="row-between">
-                        <Avatar id={m.id} name={m.name} size={52} />
-                        {isMe && <span className="badge tone-accent">You</span>}
-                      </div>
-                      <h2>{m.name}</h2>
-                      <span className="stack-xs">
-                        <span className="muted wrap">{m.email}</span>
-                        <span className="muted">{displayPhone(m.phone)}</span>
+                    <Link to={isMe ? '/me' : `/members/${m.id}`} className={`roster-row${isMe ? ' is-me' : ''}`}>
+                      <span className="roster-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      <Avatar id={m.id} name={m.name} size={44} />
+                      <span className="roster-body">
+                        <span className="roster-name">{m.name}{isMe && <span className="badge tone-accent">You</span>}</span>
+                        <span className="roster-meta">{active} active · {doneCount(m.id)} done</span>
                       </span>
+                      <span className="roster-go" aria-hidden="true">›</span>
                     </Link>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
           ) : query ? (
             <p className="empty">
               No members match "{query}". Check the spelling, or try part of a name, an email, or a phone number.{' '}

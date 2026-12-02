@@ -12,6 +12,7 @@ import {
 } from '../lib/public-chat.js';
 import { Avatar, ErrorNote, Icons } from '../components/ui.jsx';
 import { TopBar } from '../components/Layout.jsx';
+import SubTabs, { INBOX_TABS } from '../components/SubTabs.jsx';
 
 function RoomLink({ room, subtitle }) {
   return (
@@ -79,11 +80,12 @@ export default function Chat() {
 
   return (
     <>
-      <TopBar>Chat</TopBar>
+      <TopBar>Inbox</TopBar>
       <section className="hero enter">
-        <h1 className="display">Team chat.</h1>
-        <p className="lede">Public rooms everyone on the team can read and join. For private talks, use Messages.</p>
+        <h1 className="display">Inbox.</h1>
+        <p className="lede">Team rooms everyone can read and join. For private talks, switch to Direct.</p>
       </section>
+      <SubTabs label="Inbox view" tabs={INBOX_TABS} />
       <section className="band band-alt band-fill" aria-label="Chat rooms">
         <div className="band-inner messages-list">
           <RoomLink room={GENERAL_ROOM} />

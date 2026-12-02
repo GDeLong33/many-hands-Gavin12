@@ -229,3 +229,184 @@ body { font-family: var(--font); }
   /* No navy bar on wide screens, so give it a backing again. */
   .get-app { background: var(--navy); box-shadow: 0 6px 18px rgba(11, 27, 63, 0.25); }
 }
+
+/* ===========================================================================
+   Layout pieces added for Game Plan: nav with a center AI button, sub-tabs,
+   the schedule list, the roster, the player card and the swipeable job strip.
+   =========================================================================== */
+
+/* ---- Bottom nav: 4 tabs and a raised center "Ask" button ---- */
+.nav-link { position: relative; }
+.nav-icon { display: grid; place-items: center; }
+.nav-ask { color: #fff; }
+.nav-ask .nav-icon {
+  width: 58px;
+  height: 58px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--orange-ink);
+  box-shadow: 0 0 0 5px var(--navy), 0 8px 20px rgba(249, 115, 22, 0.45);
+}
+.nav-ask .nav-icon svg { width: 28px; height: 28px; }
+.nav-ask.active { background: transparent; box-shadow: none; }
+.nav-ask.active .nav-icon { background: #fff; color: var(--navy); }
+@media (min-width: 900px) {
+  .nav-ask { flex-direction: row; justify-content: flex-start; }
+  .nav-ask .nav-icon { width: 34px; height: 34px; margin-top: 0; box-shadow: none; }
+  .nav-ask .nav-icon svg { width: 20px; height: 20px; }
+}
+
+/* ---- Sub-tabs (List | Calendar, Direct | Team rooms) ---- */
+.subtabs {
+  display: flex;
+  gap: 0;
+  margin: calc(-1 * var(--space-6)) var(--gutter) var(--space-5);
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 2px solid var(--navy);
+  box-shadow: 0 8px 20px rgba(11, 27, 63, 0.15);
+}
+.subtab {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.subtab:hover { background: var(--hover-tint); color: var(--ink); }
+.subtab.active { background: var(--navy); color: #fff; }
+:root[data-theme='dark'] .subtabs { border-color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .subtabs { border-color: var(--accent); } }
+
+/* ---- Schedule list ---- */
+.md-cards:has(.sched) { gap: 0; padding-top: var(--space-6); }
+.sched { display: flex; flex-direction: column; gap: var(--space-6); }
+.sched-month-head {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sched-rows { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; border: 1px solid var(--separator); background: var(--surface); }
+.sched-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 1px solid var(--separator);
+}
+.sched-row:first-child { border-top: 0; }
+.sched-row:hover { background: var(--hover-tint); color: var(--ink); }
+.sched-row.is-selected { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--orange); }
+.sched-row.is-past { opacity: 0.62; }
+.sched-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  line-height: 1;
+}
+.sched-date small { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.sched-date small:first-child { color: var(--orange); }
+.sched-date b { font-family: var(--font-head); font-size: 30px; font-weight: 800; margin: 2px 0; }
+.sched-date .sched-tbd { font-size: 18px; }
+.sched-body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.sched-title { font-family: var(--font-head); font-size: 21px; font-weight: 700; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+.sched-meta { font-size: 14px; color: var(--ink-2); }
+.sched-body .badge { font-size: 10.5px; padding: 2px 8px 2px 6px; }
+.sched-body .badge svg { width: 13px; height: 13px; }
+
+/* ---- Roster ---- */
+.roster { list-style: none; margin: 0; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--separator); background: var(--surface); }
+.roster li + li { border-top: 1px solid var(--separator); }
+.roster-row {
+  display: grid;
+  grid-template-columns: 30px auto 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+.roster-row:hover { background: var(--hover-tint); color: var(--ink); }
+.roster-row.is-me { background: var(--accent-soft); }
+.roster-num { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: var(--orange); }
+.roster-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.roster-name { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-head); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+.roster-meta { font-size: 14px; color: var(--ink-2); }
+.roster-go { font-size: 26px; color: var(--ink-2); }
+.list-tools.member-tools { max-width: none; }
+
+/* ---- Player card (Me) ---- */
+.hero-player { gap: var(--space-5); }
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-5);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 6px solid var(--orange);
+}
+.player-card .avatar, .player-card > span:first-child { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9); }
+.player-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.player-info .display-sm { font-size: clamp(30px, 8vw, 48px); color: #fff; }
+.player-stats { display: flex; gap: var(--space-5); margin: 4px 0 0; }
+.player-stats div { display: flex; flex-direction: column-reverse; }
+.player-stats dt { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.player-stats dd { margin: 0; font-family: var(--font-head); font-size: 30px; font-weight: 800; color: var(--orange); line-height: 1; }
+
+/* ---- Home: avatar link and swipeable job strip ---- */
+.hero { position: relative; }
+.hero-me { position: absolute; top: var(--space-6); right: var(--gutter); border-radius: 50%; box-shadow: 0 0 0 3px var(--orange); }
+.job-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 340px);
+  grid-template-columns: none;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-3);
+  margin: 0 calc(-1 * var(--gutter));
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  scroll-padding-left: var(--gutter);
+}
+.job-strip > * { scroll-snap-align: start; }
+@media (min-width: 900px) {
+  .hero-me { display: none; }
+  .job-strip { margin: 0; padding-left: 0; padding-right: 0; }
+}
+
+/* ---- Compact filters above lists ---- */
+.hero:has(.hero-me) .eyebrow { padding-right: 56px; }
+.list-tools { gap: var(--space-2); }
+.list-tools .seg-wrap { flex-direction: row; align-items: center; gap: var(--space-3); }
+.list-tools .seg-wrap > :first-child:not(.seg) { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.list-tools .seg { flex: 1; padding: 3px; }
+.list-tools .seg-item { min-height: 36px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-family: var(--font-head); }

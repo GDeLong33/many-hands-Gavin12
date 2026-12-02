@@ -3,7 +3,7 @@ import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
 import { TopBar } from '../components/Layout.jsx';
-import { IssueCard, MyTaskCard } from '../components/cards.jsx';
+import { MyTaskCard, ScheduleList } from '../components/cards.jsx';
 import { Avatar, Icons, ThemeSwitch, firstName } from '../components/ui.jsx';
 import { useTheme } from '../lib/theme.jsx';
 import { DetailRows } from './MemberProfile.jsx';
@@ -18,13 +18,24 @@ export default function Me() {
 
   return (
     <>
-      <TopBar>Me</TopBar>
-      <section className="hero enter">
-        <Avatar id={user.uid} name={member.name} size={96} />
-        <h1 className="display">Hi, {firstName(member.name)}.</h1>
-        <p className="lede">Thanks for pitching in with {COMMUNITY_NAME}.</p>
+      <TopBar>My card</TopBar>
+      <section className="hero hero-player enter">
+        <div className="player-card">
+          <Avatar id={user.uid} name={member.name} size={84} />
+          <div className="player-info">
+            <p className="eyebrow">{COMMUNITY_NAME}</p>
+            <h1 className="display-sm">{member.name}</h1>
+            <dl className="player-stats">
+              <div><dt>Active</dt><dd>{myTasks.filter((t) => t.status !== 'done').length}</dd></div>
+              <div><dt>Done</dt><dd>{myTasks.filter((t) => t.status === 'done').length}</dd></div>
+              <div><dt>Events</dt><dd>{myIssues.length}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p className="lede">Thanks for helping out, {firstName(member.name)}.</p>
         <div className="hero-actions">
           <Link to="/me/edit" className="pill">Edit profile</Link>
+          {isAdmin && <Link to="/admin" className="textlink">Admin tools<Icons.chevron /></Link>}
         </div>
       </section>
       <section className="band band-tight" aria-label="My details">
@@ -38,7 +49,7 @@ export default function Me() {
         <div className="band-inner stack-md">
           <h2 id="h-my-issues" className="headline-sm">My events.</h2>
           {myIssues.length ? (
-            <div className="grid grid-issues">{myIssues.map((i) => <IssueCard key={i.id} issue={i} />)}</div>
+            <ScheduleList issues={myIssues} />
           ) : (
             <p className="empty">You haven't added an event yet. <Link to="/issues/new">Add one</Link>.</p>
           )}

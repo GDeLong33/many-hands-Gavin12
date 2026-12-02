@@ -60,7 +60,7 @@ export default function IssueDetail() {
       <section className="hero">
         <h1 className="display-sm">This event is gone.</h1>
         <p className="lede">It may have been deleted by its owner.</p>
-        <Link to="/issues" className="textlink">Back to events<Icons.chevron /></Link>
+        <Link to="/issues" className="textlink">Back to schedule<Icons.chevron /></Link>
       </section>
     );
   }
@@ -83,7 +83,7 @@ export default function IssueDetail() {
   return (
     <div className="issue-detail">
       <TopBar>
-        <Link to="/issues" className="topbar-back">‹ Events</Link>
+        <Link to="/issues" className="topbar-back">‹ Schedule</Link>
         <span className="topbar-title">{issue.title}</span>
       </TopBar>
 

@@ -4,7 +4,8 @@ import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useData } from '../lib/data.jsx';
 import { ISSUE_VIEWS, filterIssues } from '../lib/filter.js';
 import { TopBar } from '../components/Layout.jsx';
-import { IssueCard } from '../components/cards.jsx';
+import { ScheduleList } from '../components/cards.jsx';
+import SubTabs, { SCHEDULE_TABS } from '../components/SubTabs.jsx';
 import { VoiceField } from '../components/Voice.jsx';
 import { Segmented } from '../components/ui.jsx';
 
@@ -31,16 +32,17 @@ export default function IssuesPage() {
   return (
     <div className={`md${hasDetail ? ' md-has-detail' : ''}`}>
       <div className="md-list">
-        <TopBar>Events</TopBar>
+        <TopBar>Schedule</TopBar>
         <section className="hero hero-list enter">
           <p className="eyebrow">{COMMUNITY_NAME}</p>
-          <h1 className="display">Events.</h1>
+          <h1 className="display">Schedule.</h1>
           <p className="lede">Every game, practice and team event.</p>
           <div className="hero-actions">
             <Link to="/issues/new" className="pill">New event</Link>
             <Link to="/search" className="textlink">Ask AI search</Link>
           </div>
         </section>
+        <SubTabs label="Schedule view" tabs={SCHEDULE_TABS} />
         {issues.length > 0 && (
           <div className="list-tools" role="search">
             <label className="sr-only" htmlFor="issue-search">Search events</label>
@@ -56,13 +58,13 @@ export default function IssuesPage() {
             </VoiceField>
             <Segmented label="Show" name="issue-view" options={ISSUE_VIEWS} value={view} onChange={setView} />
             <p className="muted-sm" aria-live="polite">
-              {filtering ? `Showing ${shown.length} of ${issues.length}` : `${issues.length} ${issues.length === 1 ? 'issue' : 'issues'}`}
+              {filtering ? `Showing ${shown.length} of ${issues.length}` : `${issues.length} ${issues.length === 1 ? 'event' : 'events'}`}
             </p>
           </div>
         )}
         <div className="md-cards">
           {shown.length ? (
-            shown.map((issue) => <IssueCard key={issue.id} issue={issue} selected={issue.id === selectedId} />)
+            <ScheduleList issues={shown} selectedId={selectedId} newestFirst={view === 'resolved'} />
           ) : (
             <p className="empty">
               {emptyText()}

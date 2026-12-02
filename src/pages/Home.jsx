@@ -4,8 +4,8 @@ import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
 import { TopBar } from '../components/Layout.jsx';
-import { IssueCard, MyTaskCard, OpenTaskCard } from '../components/cards.jsx';
-import { HealthBadge, Icons, firstName } from '../components/ui.jsx';
+import { MyTaskCard, OpenTaskCard, ScheduleList } from '../components/cards.jsx';
+import { Avatar, HealthBadge, Icons, firstName } from '../components/ui.jsx';
 import { VoiceField } from '../components/Voice.jsx';
 import { bySoonestDue, isOverdue, parseLocal, todayISO } from '../lib/dates.js';
 
@@ -68,7 +68,10 @@ export default function Home() {
     <>
       <TopBar>{COMMUNITY_NAME}</TopBar>
       <section className="hero enter">
-        <p className="eyebrow">{COMMUNITY_NAME} · {weekday} {part}</p>
+        <Link to="/me" className="hero-me" aria-label="My card">
+          <Avatar id={user.uid} name={member.name} size={40} />
+        </Link>
+        <p className="eyebrow">{weekday} {part}</p>
         <h1 className="display">Let's go, {firstName(member.name)}.</h1>
         <p className="lede">
           {open.length ? "Glad you're here. A few jobs still need someone." : "Glad you're here. Every job has someone right now."}
@@ -113,7 +116,7 @@ export default function Home() {
             <p className="sub">Grab one and it's yours.</p>
           </div>
           {open.length ? (
-            <div className="grid grid-tasks">
+            <div className="grid grid-tasks job-strip">
               {open.map((task) => <OpenTaskCard key={task.id} task={task} issueTitle={issueTitle(task.issueId)} large />)}
             </div>
           ) : (
@@ -129,9 +132,10 @@ export default function Home() {
             <p className="sub">{active.length} upcoming {active.length === 1 ? 'event' : 'events'}</p>
           </div>
           {active.length ? (
-            <div className="grid grid-issues">
-              {active.map((issue) => <IssueCard key={issue.id} issue={issue} tinted />)}
-            </div>
+            <>
+            <ScheduleList issues={active.slice(0, 8)} />
+            {active.length > 8 && <p className="more-link"><Link to="/issues" className="textlink">Full schedule ({active.length} events)<Icons.chevron /></Link></p>}
+            </>
           ) : (
             <p className="empty">Nothing coming up. <Link to="/issues/new">Add an event</Link>.</p>
           )}

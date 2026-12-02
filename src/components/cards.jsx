@@ -5,6 +5,69 @@ import { useAction } from '../lib/errors.js';
 import { issueHealth } from '../lib/health.js';
 import { takeTask } from '../lib/api.js';
 import { DueBadge, ErrorNote, HealthBadge, ISSUE_STATUS, LockNote, StatusBadge, firstName } from './ui.jsx';
+import { parseLocal } from '../lib/dates.js';
+
+// One line of the team schedule: a date block, the event, and how many of its jobs are filled.
+export function ScheduleRow({ issue, selected }) {
+  const { tasksFor } = useData();
+  const jobs = tasksFor(issue.id);
+  const health = issueHealth(jobs);
+  const date = issue.dueDate ? parseLocal(issue.dueDate) : null;
+  return (
+    <Link
+      to={`/issues/${issue.id}`}
+      aria-current={selected ? 'true' : undefined}
+      className={`sched-row${selected ? ' is-selected' : ''}${issue.status === 'resolved' ? ' is-past' : ''}`}
+    >
+      <span className="sched-date" aria-hidden={date ? 'true' : undefined}>
+        {date ? (
+          <>
+            <small>{date.toLocaleDateString([], { month: 'short' })}</small>
+            <b>{date.getDate()}</b>
+            <small>{date.toLocaleDateString([], { weekday: 'short' })}</small>
+          </>
+        ) : <b className="sched-tbd">TBD</b>}
+      </span>
+      <span className="sched-body">
+        <span className="sched-title">{issue.title}</span>
+        <span className="sched-meta">
+          {date && <span className="sr-only">{date.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}. </span>}
+          {health.total ? `${health.assigned}/${health.total} jobs filled` : 'No jobs yet'} · {ISSUE_STATUS[issue.status]}
+        </span>
+        <HealthBadge label={health.label} />
+      </span>
+    </Link>
+  );
+}
+
+// Schedule rows under month headings ("December 2026").
+export function ScheduleList({ issues, selectedId, newestFirst = false }) {
+  const sorted = [...issues].sort((a, b) => {
+    if (!a.dueDate) return 1;
+    if (!b.dueDate) return -1;
+    return newestFirst ? b.dueDate.localeCompare(a.dueDate) : a.dueDate.localeCompare(b.dueDate);
+  });
+  const groups = [];
+  for (const issue of sorted) {
+    const key = issue.dueDate
+      ? parseLocal(issue.dueDate).toLocaleDateString([], { month: 'long', year: 'numeric' })
+      : 'No date yet';
+    if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, items: [] });
+    groups[groups.length - 1].items.push(issue);
+  }
+  return (
+    <div className="sched">
+      {groups.map((g) => (
+        <section key={g.key} className="sched-month" aria-label={g.key}>
+          <h2 className="sched-month-head">{g.key}</h2>
+          <div className="sched-rows">
+            {g.items.map((issue) => <ScheduleRow key={issue.id} issue={issue} selected={issue.id === selectedId} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
 
 const BAR_COLOR = { Covered: 'var(--covered-fg)', Thin: 'var(--bar-thin)', 'At risk': 'var(--risk-fg)', Orphaned: 'var(--orphan-fg)' };
 
