@@ -12,10 +12,20 @@ import { READ_TOOLS, WRITE_TOOLS, findTasks, parseArgs, planAction, runAction, u
 import { chatError } from './messages.js';
 import ActionCard from './ActionCard.jsx';
 import Markdown from './Markdown.jsx';
-import { ArrowUp, Sparkle, Stop } from './icons.jsx';
+import { ArrowUp, Speaker, Sparkle, Stop } from './icons.jsx';
+import { speak, speechSupported, stopSpeaking } from './speech.js';
 import './assistant.css';
 
 const STORE = 'mh-assistant';
+const READ_ALOUD = 'mh-assistant-read-aloud';
+
+function loadReadAloud() {
+  try {
+    return localStorage.getItem(READ_ALOUD) === 'true';
+  } catch {
+    return false;
+  }
+}
 const MAX_ROUNDS = 3; // model calls per message, so a lookup can be followed by an answer
 const SUGGESTIONS = ['What needs a volunteer?', 'Show my tasks', 'Which issues are at risk?'];
 
@@ -73,6 +83,29 @@ export default function Assistant() {
   const [draft, setDraft] = useState('');
   const [phase, setPhase] = useState('idle'); // idle | waiting | streaming
   const [error, setError] = useState('');
+  const [readAloud, setReadAloud] = useState(loadReadAloud);
+  const [speaking, setSpeaking] = useState(null); // index into the shown messages, or null
+  const readAloudRef = useRef(readAloud);
+  readAloudRef.current = readAloud;
+
+  const speakMessage = useCallback((index, text) => {
+    setSpeaking(index);
+    speak(text, { onEnd: () => setSpeaking((s) => (s === index ? null : s)) });
+  }, []);
+  const quiet = useCallback(() => {
+    stopSpeaking();
+    setSpeaking(null);
+  }, []);
+  const toggleReadAloud = () => {
+    const next = !readAloud;
+    setReadAloud(next);
+    if (!next) quiet();
+    try {
+      localStorage.setItem(READ_ALOUD, String(next));
+    } catch {
+      // Only remembered for this visit.
+    }
+  };
 
   // Refs hold the latest values for async work, so a slow reply never writes over newer state.
   const messagesRef = useRef(messages);
@@ -105,7 +138,10 @@ export default function Assistant() {
     if (phase === 'idle') saveChat({ messages, actions });
   }, [messages, actions, phase]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    stopSpeaking();
+  }, []);
 
   // Follow new text down, unless the reader has scrolled up to look at something.
   useLayoutEffect(() => {
@@ -198,6 +234,14 @@ export default function Assistant() {
         setPhase('waiting');
       }
       setMessages(hist);
+      // With read aloud on, speak the finished reply (every text part the model wrote this turn).
+      if (readAloudRef.current) {
+        const said = hist.slice(history.length).filter((m) => m.role === 'assistant' && m.content?.trim());
+        if (said.length) {
+          const index = hist.filter((m) => m.role !== 'tool' && !m.hidden).indexOf(said[said.length - 1]);
+          speakMessage(index, said.map((m) => m.content).join('\n\n'));
+        }
+      }
     } catch (e) {
       if (e.code === 'chat/stopped') {
         if (liveRef.current.trim()) hist = [...hist, { role: 'assistant', content: liveRef.current }];
@@ -211,7 +255,7 @@ export default function Assistant() {
       if (abortRef.current === controller) abortRef.current = null;
       setPhase('idle');
     }
-  }, [setActions, setMessages]);
+  }, [setActions, setMessages, speakMessage]);
 
   const busy = phase !== 'idle';
   const working = Object.values(actions).some((a) => a.status === 'working' || a.status === 'undoing');
@@ -229,6 +273,7 @@ export default function Assistant() {
     }
     setActions((all) => ({ ...all, ...cancelled }));
     hist = [...hist, { role: 'user', content }];
+    quiet();
     setDraft('');
     setMessages(hist);
     converse(hist);
@@ -284,6 +329,7 @@ export default function Assistant() {
   const newChat = () => {
     if (working) return;
     abortRef.current?.abort();
+    quiet();
     setMessages([]);
     setActions({});
     setError('');
@@ -293,6 +339,7 @@ export default function Assistant() {
 
   const close = () => {
     setOpen(false);
+    quiet();
     requestAnimationFrame(() => fabRef.current?.focus());
   };
 
@@ -326,6 +373,11 @@ export default function Assistant() {
         <Modal title="Assistant" variant="panel" closeLabel="Close" onClose={close}>
           <div className="assistant">
             <div className="assistant-tools">
+              {speechSupported && (
+                <button type="button" className="textlink small" onClick={toggleReadAloud} aria-pressed={readAloud}>
+                  {readAloud ? 'Read aloud: on' : 'Read aloud: off'}
+                </button>
+              )}
               <button type="button" className="textlink small" onClick={newChat} disabled={empty || working}>New chat</button>
             </div>
 
@@ -363,6 +415,17 @@ export default function Assistant() {
                         <div className="bubble bubble-bot">
                           <span className="sr-only">Assistant said: </span>
                           <Markdown text={m.content} />
+                          {speechSupported && (
+                            <button
+                              type="button"
+                              className="speak"
+                              onClick={() => (speaking === i ? quiet() : speakMessage(i, m.content))}
+                              aria-label={speaking === i ? 'Stop reading aloud' : 'Read this reply aloud'}
+                              aria-pressed={speaking === i}
+                            >
+                              {speaking === i ? <Stop width="12" height="12" /> : <Speaker />}
+                            </button>
+                          )}
                         </div>
                       )}
                       {m.tool_calls?.map((c) => actions[c.id] && (

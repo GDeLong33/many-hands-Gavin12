@@ -6,3 +6,4 @@ export const Stop = (p) => (<svg width="14" height="14" viewBox="0 0 24 24" aria
 export const Check = (p) => (<svg width="18" height="18" strokeWidth="2.2" {...svgProps} {...p}><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>);
 export const Ban = (p) => (<svg width="18" height="18" strokeWidth="2" {...svgProps} {...p}><circle cx="12" cy="12" r="9" /><path d="M6 6l12 12" /></svg>);
 export const Chevron = (p) => (<svg width="16" height="16" strokeWidth="2.2" {...svgProps} {...p}><path d="M9 6l6 6-6 6" /></svg>);
+export const Speaker = (p) => (<svg width="16" height="16" strokeWidth="2" {...svgProps} {...p}><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>);
