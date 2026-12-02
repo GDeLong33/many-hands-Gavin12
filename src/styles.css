@@ -725,3 +725,79 @@ textarea.field { padding: var(--space-3) var(--space-4); line-height: 1.4; resiz
 .home-search .voice-wrap { flex: 1; min-width: 0; }
 .home-search .pill { min-height: 54px; flex: none; }
 .comment-form .voice-wrap { flex: 1; min-width: 0; }
+
+/* ---- Get the app (src/components/GetApp.jsx) ---- */
+.get-app {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 12px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 3px 3px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+.get-app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.get-app-pill:hover { filter: brightness(1.08); }
+.get-app-pill:focus-visible, .get-app-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+.get-app-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.get-app-close:hover { background: var(--hover-tint); color: var(--ink); }
+.get-app-help {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(300px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card-sm);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.get-app-help ol { margin: 0; padding-left: 1.2em; }
+/* On phones the top bar title is centered, so keep the pill compact enough not to cover it. */
+@media (max-width: 480px) {
+  .get-app-pill { font-size: 13px; padding: 0 10px; }
+}
+.get-app-short { display: none; }
+@media (max-width: 600px) {
+  /* Phones: a round download icon, and the top bar title keeps clear of it. */
+  .get-app { top: calc(env(safe-area-inset-top, 0px) + 9px); right: 6px; }
+  .get-app-long, .get-app-short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .get-app-pill { width: 36px; min-height: 36px; padding: 0; justify-content: center; }
+  .get-app-pill svg { width: 18px; height: 18px; }
+  .get-app-close { width: 26px; height: 26px; font-size: 18px; }
+  .topbar { display: block; padding: 0 84px; line-height: var(--topbar-h); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

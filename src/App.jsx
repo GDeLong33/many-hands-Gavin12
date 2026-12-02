@@ -5,6 +5,7 @@ import { DataProvider } from './lib/data.jsx';
 import { ThemeProvider } from './lib/theme.jsx';
 import Layout from './components/Layout.jsx';
 import { Loading, Logo } from './components/ui.jsx';
+import GetApp from './components/GetApp.jsx';
 import AuthPage, { FinishProfile } from './pages/Auth.jsx';
 import Home from './pages/Home.jsx';
 import IssuesPage from './pages/Issues.jsx';
@@ -101,6 +102,7 @@ function SetupNeeded() {
 export default function App() {
   return (
     <ThemeProvider>
+      <GetApp />
       {isConfigured ? (
         <AuthProvider>
           <Gate />
