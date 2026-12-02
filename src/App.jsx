@@ -77,7 +77,7 @@ function Removed() {
         <div className="form-head">
           <Logo size={64} />
           <h1>You've been removed.</h1>
-          <p>An admin removed this account from the community. If you think this is a mistake, contact one of the organizers.</p>
+          <p>An admin removed this account from the team. If you think this is a mistake, contact one of the organizers.</p>
         </div>
         <div className="form">
           <button type="button" className="pill pill-lg" onClick={logOut}>Log out</button>
@@ -93,7 +93,7 @@ function SetupNeeded() {
       <div className="form-head">
         <Logo size={64} />
         <h1>Almost ready.</h1>
-        <p>Many Hands needs its Firebase keys. Add them to src/firebase.config.js, then deploy again. The README has the exact steps.</p>
+        <p>Game Plan needs its Firebase keys. Add them to src/firebase.config.js, then deploy again. The README has the exact steps.</p>
       </div>
     </div>
   );

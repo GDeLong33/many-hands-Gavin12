@@ -8,7 +8,7 @@ import { Avatar, Icons, Loading, Logo } from './ui.jsx';
 
 const LINKS = [
   { to: '/', label: 'Home', icon: Icons.home, end: true },
-  { to: '/issues', label: 'Issues', icon: Icons.issues },
+  { to: '/issues', label: 'Events', icon: Icons.issues },
   { to: '/calendar', label: 'Calendar', icon: Icons.calendar },
   { to: '/members', label: 'Members', icon: Icons.members },
   { to: '/messages', label: 'Messages', icon: Icons.messages },
@@ -38,7 +38,7 @@ export default function Layout() {
       <aside className="sidebar">
         <NavLink to="/" className="brand">
           <Logo size={30} />
-          Many Hands
+          Game Plan
         </NavLink>
         <nav aria-label="Main" className="nav-links" style={{ gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))` }}>
           {links.map(({ to, label, icon: Icon, end }) => (

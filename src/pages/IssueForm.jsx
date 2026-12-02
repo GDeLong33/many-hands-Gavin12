@@ -33,8 +33,8 @@ export default function IssueForm() {
 
   if (isEdit && !issue) {
     return (
-      <Modal title="Edit issue" onClose={close}>
-        <FormHead title="This issue is gone." />
+      <Modal title="Edit event" onClose={close}>
+        <FormHead title="This event is gone." />
       </Modal>
     );
   }
@@ -54,12 +54,12 @@ export default function IssueForm() {
   };
 
   return (
-    <Modal title={isEdit ? 'Edit issue' : 'New issue'} onClose={requestClose}>
+    <Modal title={isEdit ? 'Edit event' : 'New event'} onClose={requestClose}>
       <FormHead
-        title={isEdit ? 'Edit issue.' : 'New issue.'}
-        subtitle={!isEdit ? 'Start something the group can pitch in on.'
-          : isOwner ? "You started this one, so it's yours to change."
-          : `${firstName(nameOf(issue.ownerId))} started this one. Anyone can edit it.`}
+        title={isEdit ? 'Edit event.' : 'New event.'}
+        subtitle={!isEdit ? 'Add a game, practice or team event.'
+          : isOwner ? "You added this one, so it's yours to change."
+          : `${firstName(nameOf(issue.ownerId))} added this one. Anyone can edit it.`}
       />
       {discarding && (
         <div className="form">
@@ -73,12 +73,12 @@ export default function IssueForm() {
           />
         </div>
       )}
-      <form className="form" aria-label={isEdit ? 'Edit issue' : 'New issue'} onSubmit={submit}>
+      <form className="form" aria-label={isEdit ? 'Edit event' : 'New event'} onSubmit={submit}>
         <label className="lbl">Title
-          <VoiceField value={title} onChange={setTitle}><input className="field" type="text" required maxLength={120} placeholder="e.g. Spring Coat Drive" value={title} onChange={(e) => setTitle(e.target.value)} /></VoiceField>
+          <VoiceField value={title} onChange={setTitle}><input className="field" type="text" required maxLength={120} placeholder="e.g. Saturday game vs. the Hawks" value={title} onChange={(e) => setTitle(e.target.value)} /></VoiceField>
         </label>
         <label className="lbl">Description
-          <VoiceField value={description} onChange={setDescription} multiline><textarea className="field" rows={4} maxLength={2000} placeholder="What's this about? Where?" value={description} onChange={(e) => setDescription(e.target.value)} /></VoiceField>
+          <VoiceField value={description} onChange={setDescription} multiline><textarea className="field" rows={4} maxLength={2000} placeholder="When and where? Anything families should know?" value={description} onChange={(e) => setDescription(e.target.value)} /></VoiceField>
         </label>
         <label className="lbl">Due date
           <input className="field" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
@@ -90,11 +90,11 @@ export default function IssueForm() {
         <Segmented label="Status" name="issue-status" options={ISSUE_STATUS} value={status} onChange={setStatus} />
         <div className="note-row">
           <Avatar id={issue?.ownerId ?? user.uid} name={isOwner ? member.name : nameOf(issue.ownerId)} size={36} />
-          <span><strong>Owner: {isOwner ? `${member.name} (you)` : nameOf(issue.ownerId)}.</strong> Everyone can read and edit this issue and add tasks to it. Only the owner can delete it.</span>
+          <span><strong>Owner: {isOwner ? `${member.name} (you)` : nameOf(issue.ownerId)}.</strong> Everyone can read and edit this event and add jobs to it. Only the owner can delete it.</span>
         </div>
         <ErrorNote>{error}</ErrorNote>
         <button type="submit" className="pill pill-lg" disabled={busy}>
-          {busy ? 'Saving…' : isEdit ? 'Save changes' : 'Create issue'}
+          {busy ? 'Saving…' : isEdit ? 'Save changes' : 'Create event'}
         </button>
       </form>
     </Modal>

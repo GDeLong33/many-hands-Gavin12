@@ -16,7 +16,7 @@ function saved() {
 
 function apply(theme) {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121214' : '#1F5E4E');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121214' : '#1D4ED8');
 }
 
 const ThemeContext = createContext(null);

@@ -83,7 +83,7 @@ function AgendaRow({ entry }) {
     <li>
       <Link to={to} className="card agenda-row">
         <span className="row-badges">
-          <span className={`badge ${kind === 'issue' ? 'tone-open' : 'tone-todo'}`}>{kind === 'issue' ? 'Issue' : 'Task'}</span>
+          <span className={`badge ${kind === 'issue' ? 'tone-open' : 'tone-todo'}`}>{kind === 'issue' ? 'Event' : 'Job'}</span>
           <StatusBadge status={item.status} />
           {isOverdue(item) && <span className="badge tone-risk">Overdue</span>}
         </span>
@@ -116,7 +116,7 @@ export default function CalendarPage() {
       <section className="hero enter">
         <p className="eyebrow">{COMMUNITY_NAME}</p>
         <h1 className="display">Calendar.</h1>
-        <p className="lede">Every issue and task with a due date. Select a day to see what's due.</p>
+        <p className="lede">Every game, practice and job with a date. Select a day to see what's on.</p>
       </section>
 
       <section className="band band-alt" aria-label="Calendar">
@@ -158,7 +158,7 @@ export default function CalendarPage() {
             )}
             {undated > 0 && (
               <p className="muted-sm">
-                {undated} {undated === 1 ? 'issue or task has' : 'issues and tasks have'} no due date, so {undated === 1 ? "it isn't" : "they aren't"} on the calendar.
+                {undated} {undated === 1 ? 'event or job has' : 'events and jobs have'} no date, so {undated === 1 ? "it isn't" : "they aren't"} on the calendar.
               </p>
             )}
           </div>

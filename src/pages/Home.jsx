@@ -44,16 +44,16 @@ export default function Home() {
         <p className="eyebrow">{weekday} {part}</p>
         <h1 className="display">Good {part}, {firstName(member.name)}.</h1>
         <p className="lede">
-          {open.length ? "Glad you're here. A few tasks are still looking for someone." : "Glad you're here. Every open task has someone right now."}
+          {open.length ? "Glad you're here. A few jobs still need someone." : "Glad you're here. Every job has someone right now."}
         </p>
         <div className="hero-actions">
-          <button type="button" className="pill" onClick={scrollToOpen}>See open tasks</button>
-          <Link to="/issues" className="textlink">All issues<Icons.chevron /></Link>
+          <button type="button" className="pill" onClick={scrollToOpen}>See open jobs</button>
+          <Link to="/issues" className="textlink">All events<Icons.chevron /></Link>
         </div>
         <form className="home-search" role="search" onSubmit={(e) => { e.preventDefault(); ask(); }}>
           <label className="sr-only" htmlFor="home-q">Ask AI search</label>
           <VoiceField value={question} onChange={setQuestion} mode="replace" onFinal={ask}>
-            <input id="home-q" className="field" type="search" maxLength={300} placeholder="Ask AI: what needs help this week?" value={question} onChange={(e) => setQuestion(e.target.value)} />
+            <input id="home-q" className="field" type="search" maxLength={300} placeholder="Ask AI: who's on snacks Saturday?" value={question} onChange={(e) => setQuestion(e.target.value)} />
           </VoiceField>
           <button type="submit" className="pill" disabled={!question.trim()}>Ask</button>
         </form>
@@ -63,7 +63,7 @@ export default function Home() {
         <section aria-labelledby="h-mine" className="band band-tight">
           <div className="band-inner">
             <div className="section-head">
-              <h2 id="h-mine" className="headline">Your tasks.</h2>
+              <h2 id="h-mine" className="headline">Your jobs.</h2>
               <p className="sub">
                 {mine.length} on your plate{overdue > 0 && `, ${overdue} overdue`}. Soonest due first.
               </p>
@@ -71,7 +71,7 @@ export default function Home() {
             <div className="grid grid-issues">
               {mine.map((task) => <MyTaskCard key={task.id} task={task} />)}
             </div>
-            <p className="center-text more-link"><Link to="/me" className="textlink">Everything you're on, including finished tasks<Icons.chevron /></Link></p>
+            <p className="center-text more-link"><Link to="/me" className="textlink">Everything you're on, including finished jobs<Icons.chevron /></Link></p>
           </div>
         </section>
       )}
@@ -80,8 +80,8 @@ export default function Home() {
         <div className="band-inner">
           <div className="section-head">
             <HealthBadge label="Unclaimed" />
-            <h2 id="h-open" className="headline">Tasks that need someone.</h2>
-            <p className="sub">Take one and it's assigned to you.</p>
+            <h2 id="h-open" className="headline">Jobs that need someone.</h2>
+            <p className="sub">Grab one and it's yours.</p>
           </div>
           {open.length ? (
             <div className="grid grid-tasks">
@@ -96,15 +96,15 @@ export default function Home() {
       <section aria-labelledby="h-issues" className="band">
         <div className="band-inner">
           <div className="section-head">
-            <h2 id="h-issues" className="headline">What we're working on.</h2>
-            <p className="sub">{active.length} active {active.length === 1 ? 'issue' : 'issues'}</p>
+            <h2 id="h-issues" className="headline">Coming up.</h2>
+            <p className="sub">{active.length} upcoming {active.length === 1 ? 'event' : 'events'}</p>
           </div>
           {active.length ? (
             <div className="grid grid-issues">
               {active.map((issue) => <IssueCard key={issue.id} issue={issue} tinted />)}
             </div>
           ) : (
-            <p className="empty">No active issues. <Link to="/issues/new">Start one</Link>.</p>
+            <p className="empty">Nothing coming up. <Link to="/issues/new">Add an event</Link>.</p>
           )}
         </div>
       </section>

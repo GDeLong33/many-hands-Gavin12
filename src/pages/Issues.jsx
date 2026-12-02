@@ -22,34 +22,34 @@ export default function IssuesPage() {
   const filtering = view !== 'all' || search.trim();
 
   const emptyText = () => {
-    if (!issues.length) return 'No issues yet. Start the first one.';
-    if (search.trim()) return `No ${view === 'all' ? '' : `${ISSUE_VIEWS[view].toLowerCase()} `}issues match "${search.trim()}".`;
-    if (view === 'resolved') return 'Nothing has been resolved yet.';
-    return 'No active issues. Everything is resolved.';
+    if (!issues.length) return 'No events yet. Add the first one.';
+    if (search.trim()) return `No ${view === 'all' ? '' : `${ISSUE_VIEWS[view].toLowerCase()} `}events match "${search.trim()}".`;
+    if (view === 'resolved') return 'Nothing has wrapped up yet.';
+    return 'Nothing coming up. Add the next game or practice.';
   };
 
   return (
     <div className={`md${hasDetail ? ' md-has-detail' : ''}`}>
       <div className="md-list">
-        <TopBar>Issues</TopBar>
+        <TopBar>Events</TopBar>
         <section className="hero hero-list enter">
           <p className="eyebrow">{COMMUNITY_NAME}</p>
-          <h1 className="display">Issues.</h1>
-          <p className="lede">Everything the group is working on right now.</p>
+          <h1 className="display">Events.</h1>
+          <p className="lede">Every game, practice and team event.</p>
           <div className="hero-actions">
-            <Link to="/issues/new" className="pill">New issue</Link>
+            <Link to="/issues/new" className="pill">New event</Link>
             <Link to="/search" className="textlink">Ask AI search</Link>
           </div>
         </section>
         {issues.length > 0 && (
           <div className="list-tools" role="search">
-            <label className="sr-only" htmlFor="issue-search">Search issues</label>
+            <label className="sr-only" htmlFor="issue-search">Search events</label>
             <VoiceField value={search} onChange={setSearch} mode="replace">
             <input
               id="issue-search"
               type="search"
               className="field"
-              placeholder="Search issues"
+              placeholder="Search events"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -67,14 +67,14 @@ export default function IssuesPage() {
             <p className="empty">
               {emptyText()}
               {filtering && issues.length > 0 && (
-                <> <button type="button" className="textlink" onClick={() => { setSearch(''); setView('all'); }}>Show all issues</button></>
+                <> <button type="button" className="textlink" onClick={() => { setSearch(''); setView('all'); }}>Show all events</button></>
               )}
             </p>
           )}
         </div>
       </div>
       <div className="md-detail">
-        {!hasDetail && <p className="md-empty">Select an issue to see who's on what.</p>}
+        {!hasDetail && <p className="md-empty">Select an event to see who's doing what.</p>}
         <Outlet />
       </div>
     </div>

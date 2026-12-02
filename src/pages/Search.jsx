@@ -10,11 +10,11 @@ import { VoiceField } from '../components/Voice.jsx';
 import { Avatar, ErrorNote } from '../components/ui.jsx';
 
 const EXAMPLES = [
-  'Tasks that still need someone this week',
-  "What's overdue?",
-  'Anything to do with food or meals',
-  'My unfinished tasks',
-  'Who has the most on their plate?',
+  'Open jobs for this week',
+  "Who's driving to the next away game?",
+  'Anything to do with snacks or food',
+  'My jobs that are not done yet',
+  'Who is doing the most for the team?',
 ];
 
 // Search in plain language, typed or spoken. /search?q=... runs the search straight away,
@@ -77,7 +77,7 @@ export default function Search() {
               type="search"
               autoFocus
               maxLength={300}
-              placeholder="e.g. unclaimed tasks at the park"
+              placeholder="e.g. open jobs for Saturday's game"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
             />
@@ -98,7 +98,7 @@ export default function Search() {
         <ErrorNote>{error}</ErrorNote>
       </form>
 
-      {busy && <p className="ai-search muted" aria-live="polite">Looking through {issues.length} issues, {tasks.length} tasks and {members.length} members…</p>}
+      {busy && <p className="ai-search muted" aria-live="polite">Looking through {issues.length} events, {tasks.length} jobs and {members.length} members…</p>}
 
       {result && !busy && (
         <div className="ai-results" aria-live="polite">
@@ -107,7 +107,7 @@ export default function Search() {
 
           {result.tasks.length > 0 && (
             <section aria-labelledby="ai-tasks">
-              <h2 id="ai-tasks">Tasks ({result.tasks.length})</h2>
+              <h2 id="ai-tasks">Jobs ({result.tasks.length})</h2>
               <div className="grid">
                 {result.tasks.map((t) => <MyTaskCard key={t.id} task={t} />)}
               </div>
@@ -116,7 +116,7 @@ export default function Search() {
 
           {result.issues.length > 0 && (
             <section aria-labelledby="ai-issues">
-              <h2 id="ai-issues">Issues ({result.issues.length})</h2>
+              <h2 id="ai-issues">Events ({result.issues.length})</h2>
               <div className="grid">
                 {result.issues.map((i) => <IssueCard key={i.id} issue={i} tinted />)}
               </div>
@@ -132,7 +132,7 @@ export default function Search() {
                     <Avatar id={m.id} name={m.name} size={40} />
                     <div className="stack-xs">
                       <span>{m.name}</span>
-                      <span className="muted-sm">{activeTaskCount(m.id)} active tasks</span>
+                      <span className="muted-sm">{activeTaskCount(m.id)} active jobs</span>
                     </div>
                   </Link>
                 ))}

@@ -79,13 +79,13 @@ export default function GetApp() {
       )}
       <button type="button" className="get-app-close" aria-label="Hide this" onClick={dismiss}>×</button>
       {showHelp && (
-        <div className="get-app-help" role="dialog" aria-label="Add Many Hands to your home screen">
+        <div className="get-app-help" role="dialog" aria-label="Add Game Plan to your home screen">
           <strong>Install on iPhone</strong>
           <ol>
             <li>Tap the <b>Share</b> button in Safari (the square with an arrow).</li>
             <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
           </ol>
-          <span className="muted-sm">Many Hands then opens full screen, like an app.</span>
+          <span className="muted-sm">Game Plan then opens full screen, like an app.</span>
         </div>
       )}
     </div>

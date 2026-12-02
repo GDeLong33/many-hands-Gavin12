@@ -128,8 +128,8 @@ export default function ChatRoom() {
               <div>
                 <h1 className="room-title">{roomName}</h1>
                 {room.description && <p className="muted-sm">{room.description}</p>}
-                {!room.builtIn && <p className="muted-sm">Started by {room.createdBy === user.uid ? 'you' : nameOf(room.createdBy)}. Everyone in the community can read this room.</p>}
-                {room.builtIn && <p className="muted-sm">Everyone in the community can read this room.</p>}
+                {!room.builtIn && <p className="muted-sm">Started by {room.createdBy === user.uid ? 'you' : nameOf(room.createdBy)}. Everyone on the team can read this room.</p>}
+                {room.builtIn && <p className="muted-sm">Everyone on the team can read this room.</p>}
               </div>
               {canClose && !confirmingClose && (
                 <button type="button" className="textlink small danger" onClick={() => setConfirmingClose(true)}>Close room</button>

@@ -13,7 +13,7 @@ const MESSAGES = {
   'permission-denied': "You don't have permission to do that.",
   unavailable: "Can't reach the server. Check your connection and try again.",
   'app/offline': "You're offline. This works again once you're back online.",
-  'app/already-taken': 'Someone else just took this task.',
+  'app/already-taken': 'Someone else just grabbed this job.',
   'app/invalid-conversation': 'This conversation could not be opened.',
   'app/invalid-chat-message': 'Enter a message up to 2000 characters.',
   'app/chat-not-allowed': "You can't send messages in this conversation.",

@@ -15,7 +15,7 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
 function HealthRing({ assigned, total }) {
   const circumference = 2 * Math.PI * 88;
   const dash = total ? (assigned / total) * circumference : 0;
-  const text = `${assigned} of ${total} ${total === 1 ? 'task has' : 'tasks have'} someone`;
+  const text = `${assigned} of ${total} ${total === 1 ? 'job has' : 'jobs have'} someone`;
   return (
     <div className="ring" role="img" aria-label={text}>
       <svg width="100%" height="100%" viewBox="0 0 200 200" aria-hidden="true">
@@ -24,7 +24,7 @@ function HealthRing({ assigned, total }) {
       </svg>
       <div className="ring-text">
         <span className="ring-number">{assigned}</span>
-        <span>of {total} {total === 1 ? 'task has' : 'tasks have'} someone</span>
+        <span>of {total} {total === 1 ? 'job has' : 'jobs have'} someone</span>
       </div>
     </div>
   );
@@ -58,9 +58,9 @@ export default function IssueDetail() {
   if (!issue) {
     return (
       <section className="hero">
-        <h1 className="display-sm">This issue is gone.</h1>
+        <h1 className="display-sm">This event is gone.</h1>
         <p className="lede">It may have been deleted by its owner.</p>
-        <Link to="/issues" className="textlink">Back to issues<Icons.chevron /></Link>
+        <Link to="/issues" className="textlink">Back to events<Icons.chevron /></Link>
       </section>
     );
   }
@@ -83,7 +83,7 @@ export default function IssueDetail() {
   return (
     <div className="issue-detail">
       <TopBar>
-        <Link to="/issues" className="topbar-back">‹ Issues</Link>
+        <Link to="/issues" className="topbar-back">‹ Events</Link>
         <span className="topbar-title">{issue.title}</span>
       </TopBar>
 
@@ -100,7 +100,7 @@ export default function IssueDetail() {
           {isAdmin && !isOwner && <span className="admin-note"><Icons.admin width="16" height="16" />You can delete this as an admin.</span>}
         </div>
         <div className="hero-actions hero-actions-row">
-          <Link to={`/issues/${issue.id}/tasks/new`} className="pill">Add a task</Link>
+          <Link to={`/issues/${issue.id}/tasks/new`} className="pill">Add a job</Link>
           {groups.unclaimed.length > 0 && (
             <button type="button" className="textlink" onClick={() => scrollTo('group-unclaimed')}>See what still needs someone<Icons.chevron /></button>
           )}
@@ -113,7 +113,7 @@ export default function IssueDetail() {
         )}
         {confirming && (
           <ConfirmRow
-            question={tasks.length ? `Delete this issue and its ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} for everyone?` : 'Delete this issue for everyone?'}
+            question={tasks.length ? `Delete this issue and its ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} for everyone?` : 'Delete this event for everyone?'}
             busy={busy}
             onConfirm={doDelete}
             onCancel={() => setConfirming(false)}
@@ -122,7 +122,7 @@ export default function IssueDetail() {
         <ErrorNote>{error}</ErrorNote>
       </section>
 
-      <section aria-label="How this issue is doing" className="dark-band">
+      <section aria-label="How this event is covered" className="dark-band">
         <HealthRing assigned={health.assigned} total={health.total} />
         <div className="dark-copy">
           <HealthBadge label={health.label} />
@@ -132,22 +132,22 @@ export default function IssueDetail() {
             ))}
           </p>
           <div className="tiles">
-            <button type="button" className="tile" onClick={() => scrollTo('group-doing')}><span className="tile-n">{started}</span><span>Covered</span></button>
-            <button type="button" className="tile" onClick={() => scrollTo('group-todo')}><span className="tile-n">{groups.todo.length}</span><span>Thin</span></button>
-            <button type="button" className="tile" onClick={() => scrollTo('group-unclaimed')}><span className="tile-n">{groups.unclaimed.length}</span><span>Unclaimed</span></button>
+            <button type="button" className="tile" onClick={() => scrollTo('group-doing')}><span className="tile-n">{started}</span><span>All set</span></button>
+            <button type="button" className="tile" onClick={() => scrollTo('group-todo')}><span className="tile-n">{groups.todo.length}</span><span>Short-handed</span></button>
+            <button type="button" className="tile" onClick={() => scrollTo('group-unclaimed')}><span className="tile-n">{groups.unclaimed.length}</span><span>Open spots</span></button>
           </div>
         </div>
       </section>
 
-      <section aria-label="Tasks by status" className="board">
+      <section aria-label="Jobs by status" className="board">
         <div className="section-head">
           <h2 className="headline">Who's on what.</h2>
-          <p className="sub">Take a task and it's yours. After that, only you can change it.</p>
+          <p className="sub">Grab a job and it's yours. After that, only you can change it.</p>
         </div>
         <div className="board-grid">
-          <Group id="group-unclaimed" title="Unclaimed" chip="Unclaimed" tasks={groups.unclaimed} open empty="Nothing here. Every task has someone." />
+          <Group id="group-unclaimed" title="Open spots" chip="Unclaimed" tasks={groups.unclaimed} open empty="Nothing here. Every job has someone." />
           <Group id="group-todo" title="To do" chip="Thin" tasks={groups.todo} empty="Nobody is waiting to start." />
-          <Group id="group-doing" title="Doing" chip="Covered" tasks={groups.doing} empty="Nothing underway yet." />
+          <Group id="group-doing" title="On it" chip="Covered" tasks={groups.doing} empty="Nothing underway yet." />
           <Group id="group-done" title="Done" chip="Covered" tasks={groups.done} empty="Nothing finished yet." />
         </div>
       </section>
@@ -157,10 +157,10 @@ export default function IssueDetail() {
       <details className="legend">
         <summary className="textlink">How these labels work</summary>
         <div className="legend-grid">
-          <div><HealthBadge label="Covered" /><span>Every task has someone. On the board, it marks tasks that are underway or done.</span></div>
-          <div><HealthBadge label="Thin" /><span>Some tasks still need someone. On the board, it marks tasks someone holds but hasn't started.</span></div>
-          <div><HealthBadge label="At risk" /><span>Most tasks still need someone.</span></div>
-          <div><HealthBadge label="Orphaned" /><span>The issue has no tasks yet.</span></div>
+          <div><HealthBadge label="Covered" /><span>Every job has someone. On the board, it marks jobs that are underway or done.</span></div>
+          <div><HealthBadge label="Thin" /><span>Some jobs still need someone. On the board, it marks jobs someone holds but hasn't started.</span></div>
+          <div><HealthBadge label="At risk" /><span>Most jobs still need someone.</span></div>
+          <div><HealthBadge label="Orphaned" /><span>The event has no jobs yet.</span></div>
         </div>
       </details>
 

@@ -1,5 +1,5 @@
 // Issue list filtering: a status view plus a text search over title and description.
-export const ISSUE_VIEWS = { active: 'Active', resolved: 'Resolved', all: 'All' };
+export const ISSUE_VIEWS = { active: 'Coming up', resolved: 'Wrapped up', all: 'All' };
 
 export function filterIssues(issues, { view = 'active', search = '' } = {}) {
   const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);

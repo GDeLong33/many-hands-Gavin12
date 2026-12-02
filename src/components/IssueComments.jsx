@@ -90,14 +90,14 @@ export default function IssueComments({ issueId }) {
           <h2 id="h-issue-comments">Discussion</h2>
           <span className="muted">{count} {count === 1 ? 'comment' : 'comments'}</span>
         </div>
-        <p className="muted-sm">Talk about this issue as a whole. For a single task, open the task and comment there.</p>
+        <p className="muted-sm">Talk about this event as a whole. For a single job, open the job and comment there.</p>
         {comments && count > 0 && (
           <ul className="comment-list">
             {comments.map((c) => <IssueComment key={c.id} comment={c} />)}
           </ul>
         )}
-        <form className="comment-form" aria-label="Add a comment on this issue" onSubmit={post}>
-          <label className="sr-only" htmlFor="new-issue-comment">Add a comment on this issue</label>
+        <form className="comment-form" aria-label="Add a comment on this event" onSubmit={post}>
+          <label className="sr-only" htmlFor="new-issue-comment">Add a comment on this event</label>
           <VoiceField value={draft} onChange={setDraft}><input id="new-issue-comment" className="field" type="text" required maxLength={2000} placeholder="Add to the discussion" value={draft} onChange={(e) => setDraft(e.target.value)} /></VoiceField>
           <button type="submit" className="pill" disabled={busy || !draft.trim()}>Post</button>
         </form>

@@ -25,9 +25,9 @@ export function groupTasks(tasks) {
 }
 
 export function healthSentence({ label, total, unassigned }) {
-  if (label === 'Orphaned') return 'No tasks yet. Add the first one.';
-  if (label === 'Covered') return 'Every task has someone.';
+  if (label === 'Orphaned') return 'No jobs yet. Add the first one.';
+  if (label === 'Covered') return 'Every job has someone.';
   const left = `${unassigned} still ${unassigned === 1 ? 'needs' : 'need'} a person.`;
-  if (label === 'At risk') return `Most tasks need someone. ${left}`;
-  return `${unassigned * 2 === total ? 'Half the' : 'Most'} tasks have someone. ${left}`;
+  if (label === 'At risk') return `Most jobs need someone. ${left}`;
+  return `${unassigned * 2 === total ? 'Half the' : 'Most'} jobs have someone. ${left}`;
 }

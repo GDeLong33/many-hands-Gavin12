@@ -2,13 +2,13 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { formatDue, isOverdue } from '../lib/dates.js';
 import { PHONE_PATTERN, PHONE_PLACEHOLDER, formatPhone } from '../lib/phone.js';
 
-export const TASK_STATUS = { todo: 'To do', doing: 'Doing', done: 'Done' };
-export const ISSUE_STATUS = { open: 'Open', in_progress: 'In progress', resolved: 'Resolved' };
+export const TASK_STATUS = { todo: 'To do', doing: 'On it', done: 'Done' };
+export const ISSUE_STATUS = { open: 'Upcoming', in_progress: 'This week', resolved: 'Wrapped up' };
 
 export const firstName = (name = '') => name.trim().split(/\s+/)[0];
 
-// Member Workload Indicator: "(1 active task)" or "(3 active tasks)".
-export const workloadLabel = (count) => `(${count} active ${count === 1 ? 'task' : 'tasks'})`;
+// Member Workload Indicator: "(1 active job)" or "(3 active jobs)".
+export const workloadLabel = (count) => `(${count} active ${count === 1 ? 'job' : 'jobs'})`;
 
 export function formatWhen(timestamp) {
   const date = timestamp?.toDate?.();
@@ -50,10 +50,10 @@ export function Logo({ size = 26 }) {
   return (
     <span className="logo" style={{ width: size, height: size, borderRadius: size / 3.2 }} aria-hidden="true">
       <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V10" />
-        <path d="M10 10V5a1.5 1.5 0 0 1 3 0v5" />
-        <path d="M13 10V6a1.5 1.5 0 0 1 3 0v7" />
-        <path d="M7 11a1.5 1.5 0 0 0-3 0v2a8 8 0 0 0 8 8h1a5 5 0 0 0 5-5v-3" />
+        {/* A soccer ball: center panel and the seams running out from it. */}
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8.2l3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="currentColor" />
+        <path d="M12 8.2V3M15.2 10.5l4.6-1.6M14 14.3l2.8 4M10 14.3l-2.8 4M8.8 10.5L4.2 8.9" />
       </svg>
     </span>
   );
@@ -76,6 +76,8 @@ export function Avatar({ id = '', name = '', size = 36 }) {
   );
 }
 
+// The words people see. The keys stay as issueHealth() returns them.
+const HEALTH_TEXT = { Covered: 'All set', Thin: 'Short-handed', 'At risk': 'Needs help', Orphaned: 'No jobs yet', Unclaimed: 'Open spot' };
 const HEALTH_TONE = { Covered: 'covered', Thin: 'thin', 'At risk': 'risk', Orphaned: 'orphan', Unclaimed: 'open' };
 
 function HealthGlyph({ label }) {
@@ -92,7 +94,7 @@ export function HealthBadge({ label }) {
   return (
     <span className={`badge badge-icon tone-${HEALTH_TONE[label]}`}>
       <HealthGlyph label={label} />
-      {label}
+      {HEALTH_TEXT[label] || label}
     </span>
   );
 }

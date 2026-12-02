@@ -81,8 +81,8 @@ export default function Chat() {
     <>
       <TopBar>Chat</TopBar>
       <section className="hero enter">
-        <h1 className="display">Community chat.</h1>
-        <p className="lede">Public rooms everyone in the community can read and join. For private talks, use Messages.</p>
+        <h1 className="display">Team chat.</h1>
+        <p className="lede">Public rooms everyone on the team can read and join. For private talks, use Messages.</p>
       </section>
       <section className="band band-alt band-fill" aria-label="Chat rooms">
         <div className="band-inner messages-list">

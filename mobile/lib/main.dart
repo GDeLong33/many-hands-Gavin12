@@ -1,6 +1,6 @@
-// Many Hands for Android.
+// Game Plan for Android.
 //
-// The app shows the Many Hands web app (the PWA on GitHub Pages) full screen, and adds what an
+// The app shows the Game Plan web app (the PWA on GitHub Pages) full screen, and adds what an
 // Android WebView can't do on its own:
 //  * Voice to text. The WebView has no speech API, so the page calls the `NativeSpeech` channel and
 //    this app listens with the phone's speech recognizer, then sends the words back to the page.
@@ -31,9 +31,9 @@ class ManyHandsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Many Hands',
+      title: 'Game Plan',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFFE8590C), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF1D4ED8), useMaterial3: true),
       home: const WebShell(),
     );
   }
@@ -75,7 +75,7 @@ class _WebShellState extends State<WebShell> {
           if (error.isForMainFrame ?? false) {
             setState(() {
               _loading = false;
-              _loadError = 'Can\'t reach Many Hands. Check your internet connection.';
+              _loadError = 'Can\'t reach Game Plan. Check your internet connection.';
             });
           }
         },

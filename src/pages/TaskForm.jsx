@@ -68,14 +68,14 @@ export default function TaskForm() {
   // Only the assigned user can edit an existing task.
   if (isEdit && task?.assigneeId !== user.uid) {
     return (
-      <Modal title="Edit task" onClose={close}>
+      <Modal title="Edit job" onClose={close}>
         <FormHead title="Not yours to edit." />
 
         <div className="form">
           <LockNote>
             {task?.assigneeId
-              ? `Only ${firstName(nameOf(task.assigneeId))} can edit this task.`
-              : 'Take this task first, then you can edit it.'}
+              ? `Only ${firstName(nameOf(task.assigneeId))} can edit this job.`
+              : 'Grab this job first, then you can edit it.'}
           </LockNote>
         </div>
       </Modal>
@@ -141,11 +141,11 @@ export default function TaskForm() {
 
   return (
     <Modal
-      title={isEdit ? 'Edit task' : 'New task'}
+      title={isEdit ? 'Edit job' : 'New job'}
       onClose={requestClose}
     >
       <FormHead
-        title={isEdit ? 'Edit task.' : 'New task.'}
+        title={isEdit ? 'Edit job.' : 'New job.'}
         subtitle={
           isEdit
             ? "It's assigned to you, so it's yours to change."
@@ -168,7 +168,7 @@ export default function TaskForm() {
 
       <form
         className="form"
-        aria-label={isEdit ? 'Edit task' : 'New task'}
+        aria-label={isEdit ? 'Edit job' : 'New job'}
         onSubmit={submit}
       >
         <label className="lbl">
@@ -180,7 +180,7 @@ export default function TaskForm() {
             type="text"
             required
             maxLength={120}
-            placeholder="e.g. Bring 2 folding tables"
+            placeholder="e.g. Bring orange slices for halftime"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
@@ -195,7 +195,7 @@ export default function TaskForm() {
             className="field"
             rows={4}
             maxLength={2000}
-            placeholder="What does this involve? Where?"
+            placeholder="What exactly? How many? Where?"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
@@ -301,10 +301,10 @@ export default function TaskForm() {
 
         <p className="note-box">
           {unassigned ? (
-            'You can create a task for anyone. Whoever takes this one can then edit it, change its status, or delete it.'
+            'You can add a job for anyone. Whoever takes this one can then edit it, change its status, or delete it.'
           ) : (
             <>
-              You can create a task for anyone. Once it's saved,
+              You can add a job for anyone. Once it's saved,
               only <strong>{holder}</strong> can edit it,
               change its status, or delete it.
             </>
@@ -322,7 +322,7 @@ export default function TaskForm() {
             ? 'Saving…'
             : isEdit
               ? 'Save changes'
-              : 'Create task'}
+              : 'Create job'}
         </button>
       </form>
     </Modal>

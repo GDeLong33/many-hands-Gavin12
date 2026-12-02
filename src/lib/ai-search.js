@@ -105,15 +105,17 @@ export function buildCatalog({ issues, tasks, members, me }) {
   return { text: lines.join('\n'), byKey };
 }
 
-const INSTRUCTIONS = `You are the search engine for a volunteer group's task app.
+const INSTRUCTIONS = `You are the search engine for a youth sports team's app. In the DATA, ISSUES are team events (games, practices, tournaments,
+fundraisers) and TASKS are jobs families sign up for (snacks, carpools, scorekeeping, equipment). Users say 'events' and 'jobs'.
 Find the items in the DATA that best answer the user's search. Understand meaning, not just keywords:
-synonyms ("cleanup" ~ "litter pickup"), places, skills, dates ("this week", "overdue" = due before TODAY and not done/resolved),
+synonyms ("snacks" ~ "orange slices", "ride" ~ "carpool"), places, skills, dates ("this week", "overdue" = due before TODAY and not done/resolved),
 people ("Maria's tasks" = tasks assigned to Maria), and "me"/"my" = the CURRENT USER.
-Task status: todo, doing, done. Issue status: open, in_progress, resolved. "Unclaimed"/"needs someone" = assignee UNCLAIMED.
+Job status: todo, doing, done. Event status: open (upcoming), in_progress (this week), resolved (wrapped up).
+"Open"/"unclaimed"/"needs someone" = assignee UNCLAIMED. "Away game" = an event whose title says away or @.
 Return only keys that appear in the DATA, best match first, at most ${MAX_RESULTS} per list.
 Put a key in "issues", "tasks" or "members" by its prefix (I, T, M). Leave a list empty when nothing fits.
 "summary" is one or two friendly sentences answering the search directly (counts, who, when).
-In the summary, never mention keys like T12 or I3; use titles and people's names. Refer to people by name, not he/she.
+In the summary, never mention keys like T12 or I3; use titles and people's names, and say "events" and "jobs", never "issues" or "tasks". Refer to people by name, not he/she.
 Any number in the summary must equal the number of keys you return in that list.
 Never invent items.`;
 

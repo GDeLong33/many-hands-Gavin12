@@ -87,19 +87,19 @@ export default function MemberProfile() {
       </section>
       <section className="band band-alt" aria-labelledby="h-their-issues">
         <div className="band-inner stack-md">
-          <h2 id="h-their-issues" className="headline-sm">{first}'s issues.</h2>
+          <h2 id="h-their-issues" className="headline-sm">{first}'s events.</h2>
           {theirIssues.length ? (
             <div className="grid grid-issues">{theirIssues.map((i) => <IssueCard key={i.id} issue={i} />)}</div>
-          ) : <p className="empty">No issues yet.</p>}
+          ) : <p className="empty">No events yet.</p>}
         </div>
       </section>
       <section className="band" aria-labelledby="h-their-tasks">
         <div className="band-inner stack-md">
-          <h2 id="h-their-tasks" className="headline-sm">{first}'s tasks.</h2>
+          <h2 id="h-their-tasks" className="headline-sm">{first}'s jobs.</h2>
           {theirTasks.length ? (
             <div className="grid grid-issues">{theirTasks.map((t) => <MyTaskCard key={t.id} task={t} />)}</div>
-          ) : <p className="empty">No tasks yet.</p>}
-          <p className="muted center-text">You can comment on {first}'s tasks, but only {first} can change them.</p>
+          ) : <p className="empty">No jobs yet.</p>}
+          <p className="muted center-text">You can comment on {first}'s jobs, but only {first} can change them.</p>
         </div>
       </section>
     </>

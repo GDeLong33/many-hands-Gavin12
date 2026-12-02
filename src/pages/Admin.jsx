@@ -47,7 +47,7 @@ function MemberRow({ member, isSelf, isOtherAdmin, heldTaskIds }) {
       </div>
       {confirming && (
         <ConfirmRow
-          question={`Remove ${member.name}? They won't be able to use the app.${held ? ` Their ${held} ${held === 1 ? 'task goes' : 'tasks go'} back to Unclaimed.` : ''}`}
+          question={`Remove ${member.name}? They won't be able to use the app.${held ? ` Their ${held} ${held === 1 ? 'job goes' : 'jobs go'} back to open spots.` : ''}`}
           confirmLabel="Kick"
           cancelLabel="Cancel"
           busy={busy}
@@ -92,7 +92,7 @@ function IssueRow({ issue, taskIds, ownerName }) {
       <Link to={`/issues/${issue.id}`} className="admin-row-main">
         <span className="admin-row-text">
           <strong>{issue.title}</strong>
-          <span>By {ownerName} · {count} {count === 1 ? 'task' : 'tasks'}</span>
+          <span>By {ownerName} · {count} {count === 1 ? 'job' : 'jobs'}</span>
         </span>
       </Link>
       <div className="admin-row-actions">
@@ -106,7 +106,7 @@ function IssueRow({ issue, taskIds, ownerName }) {
       </div>
       {confirming && (
         <ConfirmRow
-          question={count ? `Delete this issue and its ${count} ${count === 1 ? 'task' : 'tasks'} for everyone?` : 'Delete this issue for everyone?'}
+          question={count ? `Delete this event and its ${count} ${count === 1 ? 'job' : 'jobs'} for everyone?` : 'Delete this event for everyone?'}
           busy={busy}
           onConfirm={() => run(() => adminDeleteIssue(issue.id, taskIds))}
           onCancel={() => setConfirming(false)}
@@ -130,7 +130,7 @@ export default function Admin() {
       <section className="hero enter">
         <p className="eyebrow">Admin</p>
         <h1 className="display">Keep things tidy.</h1>
-        <p className="lede">Remove members who shouldn't be here, and edit or delete any issue. Other admins can't be removed from here.</p>
+        <p className="lede">Remove members who shouldn't be here, and edit or delete any event. Other admins can't be removed from here.</p>
       </section>
 
       <section className="band band-alt" aria-labelledby="h-admin-members">
@@ -165,7 +165,7 @@ export default function Admin() {
 
       <section className="band band-alt" aria-labelledby="h-admin-issues">
         <div className="band-inner narrow stack-md">
-          <h2 id="h-admin-issues" className="headline-sm">All issues.</h2>
+          <h2 id="h-admin-issues" className="headline-sm">All events.</h2>
           {issues.length ? (
             <ul className="admin-list">
               {issues.map((i) => (
@@ -178,7 +178,7 @@ export default function Admin() {
               ))}
             </ul>
           ) : (
-            <p className="empty">No issues yet.</p>
+            <p className="empty">No events yet.</p>
           )}
         </div>
       </section>

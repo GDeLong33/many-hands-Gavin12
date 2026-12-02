@@ -14,7 +14,7 @@ export function TakeButton({ taskId }) {
   return (
     <>
       <button type="button" className="pill pill-sm take" disabled={busy} onClick={() => run(() => takeTask(taskId, user.uid))}>
-        {busy ? 'Taking…' : 'Take this task'}
+        {busy ? 'Grabbing…' : "I've got it"}
       </button>
       <ErrorNote>{error}</ErrorNote>
     </>
@@ -68,7 +68,7 @@ export function HeldTaskCard({ task }) {
   );
 }
 
-const TASK_LABEL = { todo: 'To do', doing: 'Doing', done: 'Done' };
+const TASK_LABEL = { todo: 'To do', doing: 'On it', done: 'Done' };
 
 export function IssueCard({ issue, selected, tinted }) {
   const { user } = useAuth();
@@ -94,7 +94,7 @@ export function IssueCard({ issue, selected, tinted }) {
         <div style={{ width: `${percent}%`, background: BAR_COLOR[health.label] }} />
       </div>
       <span className="muted">
-        {health.total ? `${health.assigned} of ${health.total} ${health.total === 1 ? 'task has' : 'tasks have'} someone` : 'No tasks yet'}
+        {health.total ? `${health.assigned} of ${health.total} ${health.total === 1 ? 'job has' : 'jobs have'} someone` : 'No jobs yet'}
       </span>
     </Link>
   );
@@ -109,7 +109,7 @@ export function MyTaskCard({ task }) {
         <h3>{task.title}</h3>
         <StatusBadge status={task.status} />
       </div>
-      <span className="muted">{issue?.title || 'Issue removed'}</span>
+      <span className="muted">{issue?.title || 'Event removed'}</span>
       <DueBadge item={task} />
     </Link>
   );

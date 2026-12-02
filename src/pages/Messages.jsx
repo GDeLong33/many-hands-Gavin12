@@ -33,7 +33,7 @@ export default function Messages() {
       <TopBar>Messages</TopBar>
       <section className="hero enter">
         <h1 className="display">Messages.</h1>
-        <p className="lede">Private conversations with community members.</p>
+        <p className="lede">Private conversations with teammates and families.</p>
       </section>
       <section className="band band-alt band-fill" aria-label="Your conversations">
         <div className="band-inner messages-list">

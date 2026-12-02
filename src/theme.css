@@ -87,18 +87,18 @@
   --ink-inv-2: #a1a1a6;
 
   /* ---- Colors: accent ---- */
-  --accent: #1f5e4e;           /* button fill */
+  --accent: #1d4ed8;           /* button fill */
   --on-accent: #ffffff;
-  --link: #1f5e4e;
-  --link-hover: #174a3d;
-  --accent-on-dark: #7fd8b8;   /* links and focus on dark bands */
-  --accent-soft: rgba(31, 94, 78, 0.1);
-  --accent-ring: rgba(31, 94, 78, 0.18);
+  --link: #1d4ed8;
+  --link-hover: #1e40af;
+  --accent-on-dark: #9db9ff;   /* links and focus on dark bands */
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --accent-ring: rgba(29, 78, 216, 0.18);
   --pill-glow: rgba(255, 255, 255, 0.12);
-  --logo-bg: #1f5e4e;
-  --logo-mark: #f2c46b;
+  --logo-bg: #1d4ed8;
+  --logo-mark: #ffffff;
   --ring-track: #3a3a3c;
-  --ring-fill: #7fd8b8;
+  --ring-fill: #fb923c;
 
   /* ---- Colors: status (always paired with a text label and icon) ---- */
   --covered-fg: #1b6b43;
@@ -161,12 +161,12 @@
   --backdrop: rgba(0, 0, 0, 0.6);
   --ink: #f5f5f7;
   --ink-2: #a1a1a6;
-  --accent: #7fd8b8;
-  --on-accent: #0d2b23;
-  --link: #7fd8b8;
-  --link-hover: #a2e6cd;
-  --accent-soft: rgba(127, 216, 184, 0.16);
-  --accent-ring: rgba(127, 216, 184, 0.28);
+  --accent: #9db9ff;
+  --on-accent: #0b1a3a;
+  --link: #9db9ff;
+  --link-hover: #c2d4ff;
+  --accent-soft: rgba(157, 185, 255, 0.16);
+  --accent-ring: rgba(157, 185, 255, 0.28);
   --pill-glow: rgba(255, 255, 255, 0.12);
   --covered-fg: #8be0b0;
   --covered-bg: #17392a;

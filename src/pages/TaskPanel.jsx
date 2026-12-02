@@ -117,9 +117,9 @@ export default function TaskPanel() {
 
   if (!task) {
     return (
-      <Modal title="Task" variant="panel" closeLabel="‹ Back" onClose={close}>
+      <Modal title="Job" variant="panel" closeLabel="‹ Back" onClose={close}>
         <div className="panel-body gone">
-          <h1>This task is gone.</h1>
+          <h1>This job is gone.</h1>
           <p className="muted">It's no longer on the board.</p>
         </div>
       </Modal>
@@ -144,7 +144,7 @@ export default function TaskPanel() {
   return (
     <Modal title={task.title} variant="panel" closeLabel="‹ Back" onClose={close}>
       <div className="panel-body">
-        <section aria-label="Task" className="stack">
+        <section aria-label="Job" className="stack">
           <div className="row-badges">
             <StatusBadge status={task.status} />
             <DueBadge item={task} />
@@ -165,7 +165,7 @@ export default function TaskPanel() {
             <span className="field-label">Description</span>
             <p className="preline">{task.description || 'No description yet.'}</p>
             <span className="muted-sm">
-              Part of <Link to={`/issues/${issueId}`}>{issue?.title || 'this issue'}</Link> · created by {nameOf(task.createdBy)}
+              Part of <Link to={`/issues/${issueId}`}>{issue?.title || 'this event'}</Link> · created by {nameOf(task.createdBy)}
             </span>
           </div>
 
@@ -174,12 +174,12 @@ export default function TaskPanel() {
               <Segmented label="Update status" name="task-status" options={TASK_STATUS} value={task.status} onChange={setStatus} disabled={busy} />
               {!confirming ? (
                 <div className="row-gap">
-                  <Link to="edit" className="textlink">Edit task<Icons.chevron /></Link>
+                  <Link to="edit" className="textlink">Edit job<Icons.chevron /></Link>
                   <button type="button" className="textlink" onClick={giveBack} disabled={busy}>Give it back</button>
                   <button type="button" className="textlink danger" onClick={() => setConfirming(true)}>Delete</button>
                 </div>
               ) : (
-                <ConfirmRow question="Delete this task for everyone?" busy={busy} onConfirm={remove} onCancel={() => setConfirming(false)} />
+                <ConfirmRow question="Delete this job for everyone?" busy={busy} onConfirm={remove} onCancel={() => setConfirming(false)} />
               )}
               <ErrorNote>{error}</ErrorNote>
             </div>
@@ -199,16 +199,16 @@ export default function TaskPanel() {
                   <button type="button" className="textlink danger" onClick={() => setConfirming(true)}>Delete</button>
                 </div>
               ) : (
-                <ConfirmRow question="Delete this task for everyone?" busy={busy} onConfirm={remove} onCancel={() => setConfirming(false)} />
+                <ConfirmRow question="Delete this job for everyone?" busy={busy} onConfirm={remove} onCancel={() => setConfirming(false)} />
               )}
               <ErrorNote>{error}</ErrorNote>
             </div>
           )}
           {!issueOwner && !mine && task.assigneeId && (
-            <div className="lock-box"><LockNote>Only {firstName(assigneeName)} can edit, update or delete this task.</LockNote></div>
+            <div className="lock-box"><LockNote>Only {firstName(assigneeName)} can edit, update or delete this job.</LockNote></div>
           )}
           {!issueOwner && !task.assigneeId && (
-            <div className="lock-box"><LockNote>Whoever takes this task can edit or delete it.</LockNote></div>
+            <div className="lock-box"><LockNote>Whoever grabs this job can edit or delete it.</LockNote></div>
           )}
         </section>
         <Comments taskId={task.id} />

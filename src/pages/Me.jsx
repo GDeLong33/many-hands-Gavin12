@@ -36,21 +36,21 @@ export default function Me() {
       </section>
       <section className="band band-alt" aria-labelledby="h-my-issues">
         <div className="band-inner stack-md">
-          <h2 id="h-my-issues" className="headline-sm">My issues.</h2>
+          <h2 id="h-my-issues" className="headline-sm">My events.</h2>
           {myIssues.length ? (
             <div className="grid grid-issues">{myIssues.map((i) => <IssueCard key={i.id} issue={i} />)}</div>
           ) : (
-            <p className="empty">You haven't started an issue yet. <Link to="/issues/new">Start one</Link>.</p>
+            <p className="empty">You haven't added an event yet. <Link to="/issues/new">Add one</Link>.</p>
           )}
         </div>
       </section>
       <section className="band" aria-labelledby="h-my-tasks">
         <div className="band-inner stack-md">
-          <h2 id="h-my-tasks" className="headline-sm">My tasks.</h2>
+          <h2 id="h-my-tasks" className="headline-sm">My jobs.</h2>
           {myTasks.length ? (
             <div className="grid grid-issues">{myTasks.map((t) => <MyTaskCard key={t.id} task={t} />)}</div>
           ) : (
-            <p className="empty">Nothing on your plate. <Link to="/">See open tasks</Link>.</p>
+            <p className="empty">Nothing on your plate. <Link to="/">See open jobs</Link>.</p>
           )}
           <button type="button" className="textlink center muted-link" onClick={logOut}>Log out</button>
         </div>

@@ -15,7 +15,7 @@ export const firebaseConfig = {
 };
 
 // Shown as a small label at the top of screens in the design. Change it to your group's name.
-export const COMMUNITY_NAME = 'Eastside Community Food Bank';
+export const COMMUNITY_NAME = 'Riverside Rockets';
 
 // reCAPTCHA v3 site key for Firebase App Check. AI search (Firebase AI Logic) refuses requests
 // without an App Check token. Create the key at https://www.google.com/recaptcha/admin (type: v3,
