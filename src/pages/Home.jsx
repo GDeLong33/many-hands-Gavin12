@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
 import { TopBar } from '../components/Layout.jsx';
 import { IssueCard, MyTaskCard, OpenTaskCard } from '../components/cards.jsx';
 import { HealthBadge, Icons, firstName } from '../components/ui.jsx';
+import { VoiceField } from '../components/Voice.jsx';
 import { bySoonestDue, isOverdue } from '../lib/dates.js';
 
 function timeOfDay(date) {
@@ -29,6 +31,10 @@ export default function Home() {
   const mine = tasks.filter((t) => t.assigneeId === user.uid && t.status !== 'done' && issueTitle(t.issueId)).sort(bySoonestDue);
   const overdue = mine.filter((t) => isOverdue(t)).length;
 
+  const navigate = useNavigate();
+  const [question, setQuestion] = useState('');
+  const ask = (q = question) => q.trim() && navigate(`/search?q=${encodeURIComponent(q.trim())}`);
+
   const scrollToOpen = () => document.getElementById('h-open')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -44,6 +50,13 @@ export default function Home() {
           <button type="button" className="pill" onClick={scrollToOpen}>See open tasks</button>
           <Link to="/issues" className="textlink">All issues<Icons.chevron /></Link>
         </div>
+        <form className="home-search" role="search" onSubmit={(e) => { e.preventDefault(); ask(); }}>
+          <label className="sr-only" htmlFor="home-q">Ask AI search</label>
+          <VoiceField value={question} onChange={setQuestion} mode="replace" onFinal={ask}>
+            <input id="home-q" className="field" type="search" maxLength={300} placeholder="Ask AI: what needs help this week?" value={question} onChange={(e) => setQuestion(e.target.value)} />
+          </VoiceField>
+          <button type="submit" className="pill" disabled={!question.trim()}>Ask</button>
+        </form>
       </section>
 
       {mine.length > 0 && (

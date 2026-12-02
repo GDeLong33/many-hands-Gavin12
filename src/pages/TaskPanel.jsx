@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { VoiceField } from '../components/Voice.jsx';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
 import { useComments, useData } from '../lib/data.jsx';
@@ -93,7 +94,7 @@ function Comments({ taskId }) {
       )}
       <form className="comment-form" aria-label="Add a comment" onSubmit={post}>
         <label className="sr-only" htmlFor="new-comment">Add a comment</label>
-        <input id="new-comment" className="field" type="text" required maxLength={2000} placeholder="Add a comment" value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <VoiceField value={draft} onChange={setDraft}><input id="new-comment" className="field" type="text" required maxLength={2000} placeholder="Add a comment" value={draft} onChange={(e) => setDraft(e.target.value)} /></VoiceField>
         <button type="submit" className="pill" disabled={busy || !draft.trim()}>Post</button>
       </form>
       <ErrorNote>{error}</ErrorNote>

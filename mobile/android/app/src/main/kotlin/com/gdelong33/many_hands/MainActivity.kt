@@ -1,0 +1,5 @@
+package com.gdelong33.many_hands
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

@@ -5,6 +5,7 @@ import { useData } from '../lib/data.jsx';
 import { useAction } from '../lib/errors.js';
 import { createIssue, updateIssue } from '../lib/api.js';
 import { hasUnsavedChanges } from '../lib/forms.js';
+import { VoiceField } from '../components/Voice.jsx';
 import { Avatar, ConfirmRow, ErrorNote, FormHead, ISSUE_STATUS, Modal, Segmented, firstName } from '../components/ui.jsx';
 
 export default function IssueForm() {
@@ -74,10 +75,10 @@ export default function IssueForm() {
       )}
       <form className="form" aria-label={isEdit ? 'Edit issue' : 'New issue'} onSubmit={submit}>
         <label className="lbl">Title
-          <input className="field" type="text" required maxLength={120} placeholder="e.g. Spring Coat Drive" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <VoiceField value={title} onChange={setTitle}><input className="field" type="text" required maxLength={120} placeholder="e.g. Spring Coat Drive" value={title} onChange={(e) => setTitle(e.target.value)} /></VoiceField>
         </label>
         <label className="lbl">Description
-          <textarea className="field" rows={4} maxLength={2000} placeholder="What's this about? Where?" value={description} onChange={(e) => setDescription(e.target.value)} />
+          <VoiceField value={description} onChange={setDescription} multiline><textarea className="field" rows={4} maxLength={2000} placeholder="What's this about? Where?" value={description} onChange={(e) => setDescription(e.target.value)} /></VoiceField>
         </label>
         <label className="lbl">Due date
           <input className="field" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { VoiceField } from './Voice.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useData, useIssueComments } from '../lib/data.jsx';
 import { useAction } from '../lib/errors.js';
@@ -97,7 +98,7 @@ export default function IssueComments({ issueId }) {
         )}
         <form className="comment-form" aria-label="Add a comment on this issue" onSubmit={post}>
           <label className="sr-only" htmlFor="new-issue-comment">Add a comment on this issue</label>
-          <input id="new-issue-comment" className="field" type="text" required maxLength={2000} placeholder="Add to the discussion" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <VoiceField value={draft} onChange={setDraft}><input id="new-issue-comment" className="field" type="text" required maxLength={2000} placeholder="Add to the discussion" value={draft} onChange={(e) => setDraft(e.target.value)} /></VoiceField>
           <button type="submit" className="pill" disabled={busy || !draft.trim()}>Post</button>
         </form>
         <ErrorNote>{error}</ErrorNote>

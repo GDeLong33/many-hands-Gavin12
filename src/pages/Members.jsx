@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { VoiceField } from '../components/Voice.jsx';
 import { Link } from 'react-router-dom';
 import { COMMUNITY_NAME } from '../firebase.config.js';
 import { useAuth } from '../lib/auth.jsx';
@@ -35,6 +36,7 @@ export default function Members() {
           {members.length > 0 && (
             <div className="list-tools member-tools" role="search">
               <label className="sr-only" htmlFor="member-search">Search members by name, email or phone</label>
+              <VoiceField value={search} onChange={setSearch} mode="replace">
               <input
                 id="member-search"
                 ref={searchRef}
@@ -45,6 +47,7 @@ export default function Members() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
+              </VoiceField>
               <p className="muted-sm" aria-live="polite">
                 {query ? `Showing ${shown.length} of ${members.length}` : `${members.length} ${members.length === 1 ? 'member' : 'members'}`}
                 {query && shown.length > 0 && (

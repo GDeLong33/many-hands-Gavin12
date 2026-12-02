@@ -5,6 +5,7 @@ import { useData } from '../lib/data.jsx';
 import { ISSUE_VIEWS, filterIssues } from '../lib/filter.js';
 import { TopBar } from '../components/Layout.jsx';
 import { IssueCard } from '../components/cards.jsx';
+import { VoiceField } from '../components/Voice.jsx';
 import { Segmented } from '../components/ui.jsx';
 
 // Master-detail from 900px up. Under 900px, the list and the detail are separate full pages.
@@ -37,11 +38,13 @@ export default function IssuesPage() {
           <p className="lede">Everything the group is working on right now.</p>
           <div className="hero-actions">
             <Link to="/issues/new" className="pill">New issue</Link>
+            <Link to="/search" className="textlink">Ask AI search</Link>
           </div>
         </section>
         {issues.length > 0 && (
           <div className="list-tools" role="search">
             <label className="sr-only" htmlFor="issue-search">Search issues</label>
+            <VoiceField value={search} onChange={setSearch} mode="replace">
             <input
               id="issue-search"
               type="search"
@@ -50,6 +53,7 @@ export default function IssuesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
+            </VoiceField>
             <Segmented label="Show" name="issue-view" options={ISSUE_VIEWS} value={view} onChange={setView} />
             <p className="muted-sm" aria-live="polite">
               {filtering ? `Showing ${shown.length} of ${issues.length}` : `${issues.length} ${issues.length === 1 ? 'issue' : 'issues'}`}

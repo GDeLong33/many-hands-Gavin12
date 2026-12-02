@@ -1,5 +1,6 @@
 
 import { useRef, useState } from 'react';
+import { VoiceField } from '../components/Voice.jsx';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
 import { useData } from '../lib/data.jsx';
@@ -173,6 +174,7 @@ export default function TaskForm() {
         <label className="lbl">
           Title
 
+          <VoiceField value={title} onChange={setTitle}>
           <input
             className="field"
             type="text"
@@ -182,11 +184,13 @@ export default function TaskForm() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
+          </VoiceField>
         </label>
 
         <label className="lbl">
           Description
 
+          <VoiceField value={description} onChange={setDescription} multiline>
           <textarea
             className="field"
             rows={4}
@@ -195,6 +199,7 @@ export default function TaskForm() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
+          </VoiceField>
         </label>
 
         {/* Software Change 2: Due date confirmation */}
