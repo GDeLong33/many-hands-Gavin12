@@ -117,6 +117,16 @@ test('non-owner cannot update a profile', async () => {
 test('profile email cannot be set to something other than the login email', async () => {
   await assertFails(updateDoc(doc(asUser('alice'), 'members/alice'), { email: 'bob@example.com' }));
 });
+test('jersey number is optional and must be 1-2 digits', async () => {
+  const db = asUser('alice');
+  await assertSucceeds(updateDoc(doc(db, 'members/alice'), { number: '23' }));
+  await assertSucceeds(updateDoc(doc(db, 'members/alice'), { number: '0' }));
+  await assertSucceeds(updateDoc(doc(db, 'members/alice'), { number: '00' }));
+  await assertFails(updateDoc(doc(db, 'members/alice'), { number: '100' }));
+  await assertFails(updateDoc(doc(db, 'members/alice'), { number: 'ab' }));
+  await assertFails(updateDoc(doc(db, 'members/alice'), { number: 23 }));
+  await assertSucceeds(updateDoc(doc(db, 'members/alice'), { number: deleteField() }));
+});
 test('owner can delete their profile, non-owner cannot', async () => {
   await assertFails(deleteDoc(doc(asUser('bob'), 'members/alice')));
   await assertSucceeds(deleteDoc(doc(asUser('alice'), 'members/alice')));

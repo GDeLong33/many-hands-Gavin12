@@ -24,7 +24,7 @@ export default function Me() {
           <Avatar id={user.uid} name={member.name} size={84} />
           <div className="player-info">
             <p className="eyebrow">{COMMUNITY_NAME}</p>
-            <h1 className="display-sm">{member.name}</h1>
+            <h1 className="display-sm">{member.number && <span className="jersey-tag">#{member.number}</span>}{member.name}</h1>
             <dl className="player-stats">
               <div><dt>Active</dt><dd>{myTasks.filter((t) => t.status !== 'done').length}</dd></div>
               <div><dt>Done</dt><dd>{myTasks.filter((t) => t.status === 'done').length}</dd></div>

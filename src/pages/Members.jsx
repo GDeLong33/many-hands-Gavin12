@@ -58,13 +58,15 @@ export default function Members() {
           )}
           {shown.length ? (
             <ol className="roster">
-              {shown.map((m, i) => {
+              {shown.map((m) => {
                 const isMe = m.id === user.uid;
                 const active = activeTaskCount(m.id);
                 return (
                   <li key={m.id}>
                     <Link to={isMe ? '/me' : `/members/${m.id}`} className={`roster-row${isMe ? ' is-me' : ''}`}>
-                      <span className="roster-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      {m.number
+                        ? <span className="roster-num" aria-label={`Number ${m.number}`}>{m.number}</span>
+                        : <span className="roster-num is-empty" aria-hidden="true">–</span>}
                       <Avatar id={m.id} name={m.name} size={44} />
                       <span className="roster-body">
                         <span className="roster-name">{m.name}{isMe && <span className="badge tone-accent">You</span>}</span>

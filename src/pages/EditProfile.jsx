@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { deleteField } from 'firebase/firestore';
 import { auth } from '../firebase.js';
 import { useAuth } from '../lib/auth.jsx';
 import { friendlyError, useAction } from '../lib/errors.js';
@@ -13,6 +14,7 @@ export default function EditProfile() {
   const [name, setName] = useState(member.name);
   const [email, setEmail] = useState(member.email);
   const [phone, setPhone] = useState(formatPhone(member.phone));
+  const [number, setNumber] = useState(member.number || '');
   const [password, setPassword] = useState('');
   const [needsPassword, setNeedsPassword] = useState(false);
   const [notice, setNotice] = useState('');
@@ -44,7 +46,13 @@ export default function EditProfile() {
           return;
         }
       }
-      await updateMember(user.uid, { name: name.trim(), phone: phone.trim(), email: auth.currentUser.email });
+      await updateMember(user.uid, {
+        name: name.trim(),
+        phone: phone.trim(),
+        email: auth.currentUser.email,
+        // An empty box takes the number off the profile.
+        number: number ? number : deleteField(),
+      });
       if (emailResult === 'verification-sent') {
         setNeedsPassword(false);
         setPassword('');
@@ -71,6 +79,19 @@ export default function EditProfile() {
           <span className="hint">You also use this to log in. It has to be one nobody else uses.</span>
         </label>
         <PhoneInput value={phone} onChange={setPhone} />
+        <label className="lbl">Jersey number
+          <input
+            className="field jersey-field"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]{1,2}"
+            maxLength={2}
+            placeholder="e.g. 23"
+            value={number}
+            onChange={(e) => setNumber(e.target.value.replace(/\D/g, '').slice(0, 2))}
+          />
+          <span className="hint">0 to 99. Leave it empty if you don't have one.</span>
+        </label>
         {needsPassword && (
           <label className="lbl">Password
             <input className="field" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />

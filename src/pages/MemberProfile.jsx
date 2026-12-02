@@ -64,7 +64,7 @@ export default function MemberProfile() {
       </TopBar>
       <section className="hero enter">
         <Avatar id={member.id} name={member.name} size={96} />
-        <h1 className="display">{member.name}.</h1>
+        <h1 className="display">{member.number && <span className="jersey-tag">#{member.number}</span>}{member.name}.</h1>
         <p className="lede">Member of {COMMUNITY_NAME}</p>
         <LockNote>Only {first} can edit this profile.</LockNote>
       </section>

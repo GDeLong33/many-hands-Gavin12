@@ -80,8 +80,11 @@ service cloud.firestore {
     }
 
     // ---- members/{uid} ----
+    // number is an optional jersey number: one or two digits ("0", "00", "7", "99").
     function validMember() {
-      return hasExactly(['name', 'email', 'phone', 'createdAt'])
+      return incoming().keys().hasAll(['name', 'email', 'phone', 'createdAt'])
+        && incoming().keys().hasOnly(['name', 'email', 'phone', 'createdAt', 'number'])
+        && (!('number' in incoming()) || (incoming().number is string && incoming().number.matches('^[0-9]{1,2}$')))
         && isText(incoming().name, 1, 80)
         && isText(incoming().email, 3, 254)
         && incoming().phone is string

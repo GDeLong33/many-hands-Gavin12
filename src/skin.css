@@ -342,7 +342,7 @@ body { font-family: var(--font); }
 .roster li + li { border-top: 1px solid var(--separator); }
 .roster-row {
   display: grid;
-  grid-template-columns: 30px auto 1fr auto;
+  grid-template-columns: 38px auto 1fr auto;
   gap: var(--space-3);
   align-items: center;
   padding: var(--space-3) var(--space-4);
@@ -351,7 +351,24 @@ body { font-family: var(--font); }
 }
 .roster-row:hover { background: var(--hover-tint); color: var(--ink); }
 .roster-row.is-me { background: var(--accent-soft); }
-.roster-num { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: var(--orange); }
+/* Jersey number: a small squared "shirt" with the number in condensed type. */
+.roster-num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px 6px 10px 10px;
+  background: var(--orange);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.roster-num.is-empty { background: transparent; color: var(--ink-2); border: 2px dashed currentColor; opacity: 0.5; }
+.jersey-tag { color: var(--orange); margin-right: 0.3em; }
+.jersey-field { max-width: 120px; }
 .roster-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .roster-name { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-head); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
 .roster-meta { font-size: 14px; color: var(--ink-2); }
