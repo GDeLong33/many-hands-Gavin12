@@ -5,6 +5,7 @@
 //   node scripts/seed.js            add the data (refuses if the project already has 60+ events)
 //   node scripts/seed.js --wipe     first delete everything the seed families created, then add the data
 //   node scripts/seed.js --force    add it even if there are already 60+ events
+//   node scripts/seed.js --numbers-only   only give the seed families jersey numbers, add nothing else
 //
 // No admin key is needed. Each family signs up through Firebase Auth like a real person and writes
 // their own profile, events, jobs and comments, so every write also goes through firestore.rules.
@@ -16,7 +17,7 @@
 import { initializeApp } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import {
-  addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, where, writeBatch,
+  addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore';
 import { firebaseConfig } from '../src/firebase.config.js';
 
@@ -28,16 +29,16 @@ const MIN_ISSUES = 5;
 const EVENT_COUNT = 60;
 
 // ---------------------------------------------------------------------------------------------
-// Team families (one parent per family signs up)
+// Team families (one parent per family signs up): name, phone, jersey number
 // ---------------------------------------------------------------------------------------------
 const FAMILIES = [
-  ['Maria Lopez', '(555) 201-4410'], ['James Carter', '(555) 201-7782'], ['Aisha Rahman', '(555) 202-1196'],
-  ['Daniel Kim', '(555) 202-5530'], ['Priya Natarajan', '(555) 203-8814'], ['Marcus Johnson', '(555) 203-2207'],
-  ['Emily Chen', '(555) 204-6651'], ['Luis Hernandez', '(555) 204-9923'], ['Grace Okafor', '(555) 205-3348'],
-  ['Tom Becker', '(555) 205-7716'], ['Sofia Rossi', '(555) 206-4482'], ['Kevin Nguyen', '(555) 206-1059'],
-  ['Hannah Weiss', '(555) 207-8835'], ['Andre Williams', '(555) 207-2264'], ['Fatima Ali', '(555) 208-5517'],
-  ['Ryan O\'Connor', '(555) 208-9901'], ['Mei Tanaka', '(555) 209-3376'], ['Carlos Mendoza', '(555) 209-6643'],
-  ['Olivia Brooks', '(555) 210-1128'], ['Samuel Adeyemi', '(555) 210-4795'],
+  ['Maria Lopez', '(555) 201-4410', '10'], ['James Carter', '(555) 201-7782', '7'], ['Aisha Rahman', '(555) 202-1196', '23'],
+  ['Daniel Kim', '(555) 202-5530', '4'], ['Priya Natarajan', '(555) 203-8814', '11'], ['Marcus Johnson', '(555) 203-2207', '9'],
+  ['Emily Chen', '(555) 204-6651', '14'], ['Luis Hernandez', '(555) 204-9923', '3'], ['Grace Okafor', '(555) 205-3348', '21'],
+  ['Tom Becker', '(555) 205-7716', '5'], ['Sofia Rossi', '(555) 206-4482', '17'], ['Kevin Nguyen', '(555) 206-1059', '2'],
+  ['Hannah Weiss', '(555) 207-8835', '8'], ['Andre Williams', '(555) 207-2264', '19'], ['Fatima Ali', '(555) 208-5517', '6'],
+  ['Ryan O\'Connor', '(555) 208-9901', '13'], ['Mei Tanaka', '(555) 209-3376', '22'], ['Carlos Mendoza', '(555) 209-6643', '15'],
+  ['Olivia Brooks', '(555) 210-1128', '1'], ['Samuel Adeyemi', '(555) 210-4795', '99'],
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -229,13 +230,21 @@ async function main() {
 
   // 1. Families sign up and create their profiles (kept as-is if they already exist).
   const families = [];
-  for (const [name, phone] of FAMILIES) {
+  for (const [name, phone, number] of FAMILIES) {
     const user = await signInFamily(name);
     const ref = doc(db, 'members', user.uid);
-    if (!(await getDoc(ref)).exists()) await setDoc(ref, { name, email: user.email, phone, createdAt: serverTimestamp() });
+    const snap = await getDoc(ref);
+    if (!snap.exists()) await setDoc(ref, { name, email: user.email, phone, number, createdAt: serverTimestamp() });
+    // Profiles made before jersey numbers existed get one now. A number someone changed by hand is kept.
+    else if (!snap.data().number) await updateDoc(ref, { number });
     families.push({ id: user.uid, name });
   }
-  log(`  ${families.length} families signed in`);
+  log(`  ${families.length} families signed in, each with a jersey number`);
+
+  if (process.argv.includes('--numbers-only')) {
+    log('\nDone. Only jersey numbers were added; no events or jobs were changed.');
+    return;
+  }
 
   if (process.argv.includes('--wipe')) {
     let removed = 0;
