@@ -16,3 +16,9 @@ export const firebaseConfig = {
 
 // Shown as a small label at the top of screens in the design. Change it to your group's name.
 export const COMMUNITY_NAME = 'Eastside Community Food Bank';
+
+// reCAPTCHA v3 site key for Firebase App Check. AI search (Firebase AI Logic) refuses requests
+// without an App Check token. Create the key at https://www.google.com/recaptcha/admin (type: v3,
+// domains: localhost and <your-username>.github.io), then paste its SECRET key into
+// Firebase console > App Check > Apps > your web app > reCAPTCHA. The site key below is public.
+export const RECAPTCHA_SITE_KEY = '';

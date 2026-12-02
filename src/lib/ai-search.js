@@ -4,7 +4,7 @@
 //
 // Firebase AI Logic runs on the free Spark plan and keeps the model key on Google's side, so nothing
 // secret ships in the app. Turn it on once: Firebase console > AI Logic > Get started > Gemini Developer API.
-import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from 'firebase/ai';
+import { getAI, getGenerativeModel, GoogleAIBackend, Schema, ThinkingLevel } from 'firebase/ai';
 import { app } from '../firebase.js';
 import { todayISO } from './dates.js';
 
@@ -19,6 +19,8 @@ function getModel() {
       model: MODEL,
       generationConfig: {
         temperature: 0.1,
+        // Low thinking keeps answers to a few seconds. Matching items to a question doesn't need deep reasoning.
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         responseMimeType: 'application/json',
         responseSchema: Schema.object({
           properties: {
@@ -77,7 +79,9 @@ people ("Maria's tasks" = tasks assigned to Maria), and "me"/"my" = the CURRENT 
 Task status: todo, doing, done. Issue status: open, in_progress, resolved. "Unclaimed"/"needs someone" = assignee UNCLAIMED.
 Return only keys that appear in the DATA, best match first, at most ${MAX_RESULTS} per list.
 Put a key in "issues", "tasks" or "members" by its prefix (I, T, M). Leave a list empty when nothing fits.
-"summary" is one or two friendly sentences answering the search directly (counts, who, when). Never invent items.`;
+"summary" is one or two friendly sentences answering the search directly (counts, who, when).
+In the summary, never mention keys like T12 or I3; use titles and people's names. Refer to people by name, not he/she.
+Never invent items.`;
 
 export async function aiSearch(question, data) {
   const { text, byKey } = buildCatalog(data);
@@ -89,6 +93,9 @@ export async function aiSearch(question, data) {
   } catch (error) {
     console.error(error);
     const message = String(error?.message || error);
+    if (/App Check/i.test(message)) {
+      throw new Error('AI search is blocked by App Check. In the Firebase console, open App Check > APIs and set Firebase AI Logic to Unenforced, or add a reCAPTCHA key in src/firebase.config.js.');
+    }
     if (/api-not-enabled|firebasevertexai|firebaseml|AI Logic|PERMISSION_DENIED|403/i.test(message)) {
       throw new Error('AI search isn\'t switched on yet. In the Firebase console, open AI Logic and click Get started.');
     }
