@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { initMotion } from './lib/motion.js';
 import './styles.css';
+import './skin.css';
 
 initMotion();
 

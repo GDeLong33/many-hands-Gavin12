@@ -7,7 +7,29 @@ import { TopBar } from '../components/Layout.jsx';
 import { IssueCard, MyTaskCard, OpenTaskCard } from '../components/cards.jsx';
 import { HealthBadge, Icons, firstName } from '../components/ui.jsx';
 import { VoiceField } from '../components/Voice.jsx';
-import { bySoonestDue, isOverdue } from '../lib/dates.js';
+import { bySoonestDue, isOverdue, parseLocal, todayISO } from '../lib/dates.js';
+
+// Scoreboard-style countdown to the next event, with how many of its jobs are filled.
+function NextUp({ event, jobs }) {
+  const days = Math.round((parseLocal(event.dueDate) - parseLocal(todayISO())) / 86400000);
+  const filled = jobs.filter((j) => j.assigneeId).length;
+  const when = parseLocal(event.dueDate).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+  return (
+    <Link to={`/issues/${event.id}`} className="next-up enter" aria-label={`Next up: ${event.title}, ${when}`}>
+      <div className="next-up-count" aria-hidden="true">
+        <b>{days === 0 ? 'NOW' : days}</b>
+        <span>{days === 0 ? 'Today' : days === 1 ? 'Day' : 'Days'}</span>
+      </div>
+      <div className="next-up-body">
+        <span className="next-up-label">Next up</span>
+        <span className="next-up-title">{event.title}</span>
+        <span className="next-up-meta">
+          {when} · {jobs.length ? `${filled} of ${jobs.length} jobs filled` : 'No jobs yet'}
+        </span>
+      </div>
+    </Link>
+  );
+}
 
 function timeOfDay(date) {
   const hour = date.getHours();
@@ -18,8 +40,13 @@ function timeOfDay(date) {
 
 export default function Home() {
   const { user, member } = useAuth();
-  const { issues, tasks } = useData();
+  const { issues, tasks, tasksFor } = useData();
   const now = new Date();
+  // The next game, practice or team event that hasn't happened yet.
+  const today = todayISO(now);
+  const nextUp = issues
+    .filter((i) => i.status !== 'resolved' && i.dueDate && i.dueDate >= today)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
   const part = timeOfDay(now);
   const weekday = now.toLocaleDateString([], { weekday: 'long' });
 
@@ -41,8 +68,8 @@ export default function Home() {
     <>
       <TopBar>{COMMUNITY_NAME}</TopBar>
       <section className="hero enter">
-        <p className="eyebrow">{weekday} {part}</p>
-        <h1 className="display">Good {part}, {firstName(member.name)}.</h1>
+        <p className="eyebrow">{COMMUNITY_NAME} · {weekday} {part}</p>
+        <h1 className="display">Let's go, {firstName(member.name)}.</h1>
         <p className="lede">
           {open.length ? "Glad you're here. A few jobs still need someone." : "Glad you're here. Every job has someone right now."}
         </p>
@@ -58,6 +85,8 @@ export default function Home() {
           <button type="submit" className="pill" disabled={!question.trim()}>Ask</button>
         </form>
       </section>
+
+      {nextUp && <NextUp event={nextUp} jobs={tasksFor(nextUp.id)} />}
 
       {mine.length > 0 && (
         <section aria-labelledby="h-mine" className="band band-tight">
